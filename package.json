@@ -1,0 +1,10 @@
+{
+  "name": "isochronic",
+  "private": true,
+  "type": "module",
+  "description": "Travel-time maps of the San Francisco Bay Area and Greater New York",
+  "scripts": {
+    "start": "python3 -m http.server 8847 --bind 127.0.0.1",
+    "test": "node --test tests/*.test.js"
+  }
+}

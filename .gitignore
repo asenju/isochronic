@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+*.log
+*.local
+*.local.*
+node_modules/
+__pycache__/
+.cache/
+dist/
+coverage/
+.vscode/
+.idea/

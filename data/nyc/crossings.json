@@ -1,0 +1,382 @@
+{
+  "crossings": [
+    {
+      "name": "Brooklyn Bridge promenade",
+      "a": [
+        -74.004,
+        40.7125
+      ],
+      "b": [
+        -73.9895,
+        40.7015
+      ],
+      "km": 2.1,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Manhattan Bridge path",
+      "a": [
+        -73.9975,
+        40.7135
+      ],
+      "b": [
+        -73.9855,
+        40.7005
+      ],
+      "km": 2.4,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Williamsburg Bridge path",
+      "a": [
+        -73.9845,
+        40.7145
+      ],
+      "b": [
+        -73.9625,
+        40.7105
+      ],
+      "km": 2.4,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Queensboro Bridge path",
+      "a": [
+        -73.9645,
+        40.759
+      ],
+      "b": [
+        -73.9425,
+        40.7515
+      ],
+      "km": 2.4,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "RFK Bridge paths (via Randalls Island)",
+      "a": [
+        -73.938,
+        40.799
+      ],
+      "b": [
+        -73.9215,
+        40.7755
+      ],
+      "km": 4.2,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Randalls Island connector (Bronx)",
+      "a": [
+        -73.938,
+        40.799
+      ],
+      "b": [
+        -73.9245,
+        40.8005
+      ],
+      "km": 2.2,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Willis Avenue Bridge",
+      "a": [
+        -73.933,
+        40.8005
+      ],
+      "b": [
+        -73.9265,
+        40.8075
+      ],
+      "km": 0.9,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Macombs Dam Bridge",
+      "a": [
+        -73.9375,
+        40.827
+      ],
+      "b": [
+        -73.9285,
+        40.8285
+      ],
+      "km": 0.8,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Washington Bridge (181 St)",
+      "a": [
+        -73.933,
+        40.8465
+      ],
+      "b": [
+        -73.926,
+        40.846
+      ],
+      "km": 0.7,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Broadway Bridge (225 St)",
+      "a": [
+        -73.9115,
+        40.8735
+      ],
+      "b": [
+        -73.9095,
+        40.8785
+      ],
+      "km": 0.6,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "George Washington Bridge path",
+      "a": [
+        -73.9465,
+        40.8495
+      ],
+      "b": [
+        -73.967,
+        40.8515
+      ],
+      "km": 2.6,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Roosevelt Island Bridge",
+      "a": [
+        -73.942,
+        40.7605
+      ],
+      "b": [
+        -73.9505,
+        40.7615
+      ],
+      "km": 0.8,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Pulaski Bridge (Newtown Creek)",
+      "a": [
+        -73.953,
+        40.744
+      ],
+      "b": [
+        -73.95,
+        40.734
+      ],
+      "km": 1.1,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Kosciuszko Bridge path",
+      "a": [
+        -73.9345,
+        40.7265
+      ],
+      "b": [
+        -73.928,
+        40.7185
+      ],
+      "km": 1.7,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Marine Parkway Bridge path",
+      "a": [
+        -73.941,
+        40.5895
+      ],
+      "b": [
+        -73.9375,
+        40.573
+      ],
+      "km": 1.9,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Cross Bay Bridge path",
+      "a": [
+        -73.821,
+        40.601
+      ],
+      "b": [
+        -73.8265,
+        40.5875
+      ],
+      "km": 1.7,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Addabbo Bridge (North Channel)",
+      "a": [
+        -73.8395,
+        40.6465
+      ],
+      "b": [
+        -73.825,
+        40.618
+      ],
+      "km": 3.3,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Bayonne Bridge path",
+      "a": [
+        -74.142,
+        40.639
+      ],
+      "b": [
+        -74.1435,
+        40.6605
+      ],
+      "km": 2.7,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Goethals Bridge path",
+      "a": [
+        -74.1965,
+        40.6355
+      ],
+      "b": [
+        -74.2155,
+        40.632
+      ],
+      "km": 2.4,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Lincoln Highway Hackensack River bridge",
+      "a": [
+        -74.0855,
+        40.718
+      ],
+      "b": [
+        -74.112,
+        40.7215
+      ],
+      "km": 2.9,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Bridge Street bridge (Passaic, Newark)",
+      "a": [
+        -74.156,
+        40.74
+      ],
+      "b": [
+        -74.166,
+        40.742
+      ],
+      "km": 1.1,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Victory Bridge (Raritan)",
+      "a": [
+        -74.279,
+        40.506
+      ],
+      "b": [
+        -74.29,
+        40.488
+      ],
+      "km": 2.3,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Gov. Mario M. Cuomo Bridge path",
+      "a": [
+        -73.871,
+        41.0705
+      ],
+      "b": [
+        -73.918,
+        41.0855
+      ],
+      "km": 5.4,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Bear Mountain Bridge sidewalk",
+      "a": [
+        -73.9865,
+        41.3195
+      ],
+      "b": [
+        -74.0,
+        41.3225
+      ],
+      "km": 1.3,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Long Beach Bridge",
+      "a": [
+        -73.662,
+        40.6075
+      ],
+      "b": [
+        -73.6645,
+        40.5935
+      ],
+      "km": 1.7,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Atlantic Beach Bridge",
+      "a": [
+        -73.728,
+        40.6015
+      ],
+      "b": [
+        -73.7315,
+        40.589
+      ],
+      "km": 1.5,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "City Island Bridge",
+      "a": [
+        -73.7995,
+        40.8535
+      ],
+      "b": [
+        -73.79,
+        40.851
+      ],
+      "km": 0.9,
+      "bike": true,
+      "walk": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "default": "bayarea",
+  "regions": [
+    {
+      "id": "bayarea",
+      "name": "Bay Area",
+      "tagline": "The Bay Area, measured in minutes",
+      "veil": "Routing the Bay…",
+      "dir": "data/bayarea",
+      "modeNotes": {
+        "transit": "BART, Caltrain, SMART and ferries, with walking connections.",
+        "driveRush": "Weekday evening traffic slows each corridor by a different amount.",
+        "driveOff": "Midday driving assumes light traffic.",
+        "bike": "The model allows bikes on selected bridge paths.",
+        "walk": "The model accounts for detours by reducing walking speed."
+      },
+      "cfg": {}
+    },
+    {
+      "id": "nyc",
+      "name": "New York",
+      "tagline": "Greater New York, measured in minutes",
+      "veil": "Routing the five boroughs…",
+      "dir": "data/nyc",
+      "modeNotes": {
+        "transit": "Subway, Metro-North, LIRR, PATH and ferries, with walking connections.",
+        "driveRush": "Weekday evening traffic slows each corridor by a different amount.",
+        "driveOff": "Midday driving assumes light traffic.",
+        "bike": "The model allows bikes on selected bridge paths.",
+        "walk": "The model accounts for detours by reducing walking speed."
+      },
+      "cfg": {}
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Isochronic
+
+How far can you get from Grand Central in 45 minutes? Pick a landmark in Greater New York or the San Francisco Bay Area and see how far you can travel by car, transit, bike or on foot. Drag the time slider to see which neighborhoods come within reach.
+
+![Isochronic showing travel-time contours, a destination pin and nearby places ranked by minutes](docs/preview.png)
+
+## Run locally
+
+Start a static server from the repository root with Python 3.
+
+```sh
+python3 -m http.server 8847 --bind 127.0.0.1
+```
+
+Open [the atlas](http://127.0.0.1:8847/) or start with [45 minutes by transit from Grand Central](http://127.0.0.1:8847/#reg=nyc&dir=from&m=transit&r=1&t=45&a=0). The browser calculates routes from the bundled data. No API key or package installation is required.
+
+## Explore the map
+
+- Choose a landmark or click on land to move the pin. Drag to pan and scroll or pinch to zoom.
+- Adjust **Within** to watch the boundary move. Hover over the map to see the estimated trip and its individual legs.
+- Press **1** for driving, **2** for transit, **3** for biking or **4** for walking. Press **R** to switch between midday and rush hour for driving or transit.
+- Select a nearby place to center the map on it. When the map has keyboard focus, use the arrow keys to pan, **+** and **−** to zoom and **Enter** to place the pin at the center.
+
+The URL stores your pin and travel settings. A custom pin includes its coordinates, so check the link before sharing it.
+
+## How it works
+
+The browser builds a graph on a grid of roughly 400-meter cells. It connects the grid to highways, train stations, ferry terminals and selected bridge crossings. One run of [Dijkstra’s algorithm](src/dijkstra.js) computes travel times across the region. [Marching squares](src/contour.js) converts those times into contour lines on the canvas.
+
+Use the estimates to compare neighborhoods. The model treats both directions alike and approximates local streets and hills. It estimates waits from published schedules and uses typical traffic by corridor. It omits buses, light rail and NJ Transit rail. The data is a 2026 snapshot, so check current schedules and routes before you travel.
+
+## Data and credits
+
+| Layer | Source |
+| --- | --- |
+| Highways | Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The derived road networks in `drivenet.json` and `freeways_render.json` are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
+| Land and water | MTC/ABAG shoreline boundaries and the U.S. Census Bureau’s 2023 cartographic boundaries and TIGER/Line area water data. |
+| Bay Area transit | BART, Caltrain, SMART, San Francisco Bay Ferry and Golden Gate Ferry. The [June 2026 snapshot](data/bayarea/transit.json) includes feed URLs and service dates. |
+| New York transit | MTA subway, Long Island Rail Road, Metro-North, PATH, NYC Ferry and Staten Island Ferry. The [July 2026 snapshot](data/nyc/transit.json) includes feed URLs and service dates. |
+| Traffic | OSRM route comparisons and reports from INRIX, TomTom, Caltrans, MTC and CTDOT informed the traffic model. See the rush-hour multipliers for the [Bay Area](data/bayarea/rush.json) and [New York](data/nyc/rush.json). |
+
+## Tests
+
+With Node.js 20 or newer, run `node --test tests/*.test.js` to check landmarks, routes, travel modes and contours in both regions.

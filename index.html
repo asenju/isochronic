@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Isochronic | Travel-time atlas</title>
+  <meta name="description" content="Compare travel times across the San Francisco Bay Area and Greater New York by car, transit, bike and foot." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <canvas id="overlay" tabindex="0" role="application" aria-label="Interactive travel-time map. Use arrow keys to pan, plus and minus to zoom, and Enter to place the destination at the map center."></canvas>
+  <aside id="panel"></aside>
+  <div class="credits">Roads © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></div>
+  <div id="tooltip" hidden></div>
+
+  <div id="about" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card">
+      <button class="close" id="aboutClose" aria-label="Close">×</button>
+      <h2 id="aboutTitle">About the data</h2>
+      <div class="about-body">
+        <p>Pick a landmark or click on land to set a pin. The bright line surrounds the places within your time limit. Hover over a point to inspect the trip. All times are estimates based on 2026 data.</p>
+        <h3>Transit</h3>
+        <p data-region="bayarea">The map includes BART, Caltrain, SMART, San Francisco Bay Ferry and Golden Gate Ferry.</p>
+        <p data-region="nyc">The map includes the subway, Metro-North, Long Island Rail Road, PATH, NYC Ferry and Staten Island Ferry. NJ Transit rail is excluded.</p>
+        <p>Transit uses published weekday schedules and walking connections. The model estimates waiting time from how often each line runs. It omits buses and light rail.</p>
+        <h3>Driving, biking and walking</h3>
+        <p>Freeway times use road speeds and typical congestion by corridor. Local streets use a grid with average speeds. For walking and cycling the grid includes selected water crossings and slower terrain.</p>
+        <h3>Limits</h3>
+        <p>Use this map to compare neighborhoods. It models travel in both directions with the same times and cannot account for current conditions, exact departures, one-way streets or every barrier. Check actual routes with local transport providers.</p>
+        <h3>Sources</h3>
+        <p>Transit schedules come from the operators listed above. Boundaries come from the U.S. Census Bureau and MTC/ABAG. Road data © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors</a> (ODbL).</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="veil">
+    <div class="veil-inner">
+      <h1>Isochronic</h1>
+      <p id="veilMsg">Loading map…</p>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

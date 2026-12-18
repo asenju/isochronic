@@ -1,0 +1,20 @@
+{
+  "bay_bridge": 2.2,
+  "sf_local": 1.85,
+  "101_peninsula": 1.6,
+  "280_peninsula": 1.35,
+  "880_east_bay": 1.8,
+  "580_tri_valley": 1.6,
+  "24_caldecott": 1.5,
+  "680_corridor": 1.5,
+  "101_marin": 1.4,
+  "richmond_bridge": 1.5,
+  "92_san_mateo_bridge": 1.55,
+  "84_dumbarton": 1.5,
+  "4_east_county": 1.8,
+  "87_85_237_south_bay": 1.7,
+  "17_santa_cruz": 1.45,
+  "1_coastal": 1.2,
+  "37_north_bay": 2.5,
+  "local_streets_general": 1.4
+}

@@ -1,0 +1,1461 @@
+{
+  "anchors": [
+    {
+      "name": "Grand Central · Midtown",
+      "lon": -73.9772,
+      "lat": 40.7527
+    },
+    {
+      "name": "Wall Street · FiDi",
+      "lon": -74.009,
+      "lat": 40.706
+    },
+    {
+      "name": "Times Square",
+      "lon": -73.9855,
+      "lat": 40.758
+    },
+    {
+      "name": "Downtown Brooklyn",
+      "lon": -73.988,
+      "lat": 40.6925
+    },
+    {
+      "name": "Williamsburg",
+      "lon": -73.957,
+      "lat": 40.714
+    },
+    {
+      "name": "Long Island City",
+      "lon": -73.94,
+      "lat": 40.745
+    },
+    {
+      "name": "Jamaica · Queens",
+      "lon": -73.808,
+      "lat": 40.702
+    },
+    {
+      "name": "Chappaqua",
+      "lon": -73.766,
+      "lat": 41.159
+    },
+    {
+      "name": "White Plains",
+      "lon": -73.763,
+      "lat": 41.034
+    },
+    {
+      "name": "Hoboken",
+      "lon": -74.027,
+      "lat": 40.735
+    },
+    {
+      "name": "Stamford",
+      "lon": -73.539,
+      "lat": 41.053
+    }
+  ],
+  "places": [
+    {
+      "name": "Financial District",
+      "lon": -74.01,
+      "lat": 40.708,
+      "kind": "hood",
+      "pri": 1
+    },
+    {
+      "name": "Tribeca",
+      "lon": -74.0086,
+      "lat": 40.7163,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "SoHo",
+      "lon": -74.001,
+      "lat": 40.723,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Chinatown",
+      "lon": -73.997,
+      "lat": 40.7158,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Lower East Side",
+      "lon": -73.984,
+      "lat": 40.715,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "East Village",
+      "lon": -73.982,
+      "lat": 40.727,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "West Village",
+      "lon": -74.0036,
+      "lat": 40.7358,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Chelsea",
+      "lon": -74.001,
+      "lat": 40.746,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Flatiron",
+      "lon": -73.99,
+      "lat": 40.741,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Gramercy",
+      "lon": -73.983,
+      "lat": 40.737,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Murray Hill",
+      "lon": -73.978,
+      "lat": 40.748,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Hell's Kitchen",
+      "lon": -73.992,
+      "lat": 40.763,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Midtown East",
+      "lon": -73.972,
+      "lat": 40.754,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Upper East Side",
+      "lon": -73.958,
+      "lat": 40.774,
+      "kind": "hood",
+      "pri": 1
+    },
+    {
+      "name": "Upper West Side",
+      "lon": -73.976,
+      "lat": 40.787,
+      "kind": "hood",
+      "pri": 1
+    },
+    {
+      "name": "Morningside Heights",
+      "lon": -73.962,
+      "lat": 40.81,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Harlem",
+      "lon": -73.946,
+      "lat": 40.811,
+      "kind": "hood",
+      "pri": 1
+    },
+    {
+      "name": "East Harlem",
+      "lon": -73.942,
+      "lat": 40.795,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Washington Heights",
+      "lon": -73.939,
+      "lat": 40.842,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Inwood",
+      "lon": -73.921,
+      "lat": 40.867,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Roosevelt Island",
+      "lon": -73.95,
+      "lat": 40.762,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Dumbo",
+      "lon": -73.9881,
+      "lat": 40.7033,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Brooklyn Heights",
+      "lon": -73.995,
+      "lat": 40.696,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Fort Greene",
+      "lon": -73.974,
+      "lat": 40.689,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Park Slope",
+      "lon": -73.981,
+      "lat": 40.671,
+      "kind": "hood",
+      "pri": 1
+    },
+    {
+      "name": "Prospect Heights",
+      "lon": -73.969,
+      "lat": 40.677,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Crown Heights",
+      "lon": -73.944,
+      "lat": 40.668,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Bed-Stuy",
+      "lon": -73.941,
+      "lat": 40.687,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Bushwick",
+      "lon": -73.921,
+      "lat": 40.694,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Greenpoint",
+      "lon": -73.951,
+      "lat": 40.73,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Red Hook",
+      "lon": -74.01,
+      "lat": 40.675,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Sunset Park",
+      "lon": -74.012,
+      "lat": 40.645,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Bay Ridge",
+      "lon": -74.03,
+      "lat": 40.626,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Bensonhurst",
+      "lon": -73.994,
+      "lat": 40.605,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Coney Island",
+      "lon": -73.981,
+      "lat": 40.575,
+      "kind": "hood",
+      "pri": 1
+    },
+    {
+      "name": "Brighton Beach",
+      "lon": -73.961,
+      "lat": 40.578,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Sheepshead Bay",
+      "lon": -73.944,
+      "lat": 40.586,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Flatbush",
+      "lon": -73.958,
+      "lat": 40.64,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Midwood",
+      "lon": -73.962,
+      "lat": 40.618,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Canarsie",
+      "lon": -73.901,
+      "lat": 40.64,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "East New York",
+      "lon": -73.882,
+      "lat": 40.666,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Brownsville",
+      "lon": -73.912,
+      "lat": 40.661,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Astoria",
+      "lon": -73.926,
+      "lat": 40.772,
+      "kind": "hood",
+      "pri": 1
+    },
+    {
+      "name": "Sunnyside",
+      "lon": -73.919,
+      "lat": 40.743,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Woodside",
+      "lon": -73.905,
+      "lat": 40.746,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Jackson Heights",
+      "lon": -73.883,
+      "lat": 40.75,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Elmhurst",
+      "lon": -73.877,
+      "lat": 40.737,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Corona",
+      "lon": -73.86,
+      "lat": 40.747,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Flushing",
+      "lon": -73.83,
+      "lat": 40.759,
+      "kind": "hood",
+      "pri": 1
+    },
+    {
+      "name": "Forest Hills",
+      "lon": -73.845,
+      "lat": 40.72,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Rego Park",
+      "lon": -73.862,
+      "lat": 40.726,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Kew Gardens",
+      "lon": -73.831,
+      "lat": 40.71,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Richmond Hill",
+      "lon": -73.831,
+      "lat": 40.697,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Ridgewood",
+      "lon": -73.906,
+      "lat": 40.706,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Bayside",
+      "lon": -73.771,
+      "lat": 40.763,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Whitestone",
+      "lon": -73.81,
+      "lat": 40.792,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "College Point",
+      "lon": -73.843,
+      "lat": 40.787,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Fresh Meadows",
+      "lon": -73.78,
+      "lat": 40.735,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Howard Beach",
+      "lon": -73.843,
+      "lat": 40.657,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Ozone Park",
+      "lon": -73.844,
+      "lat": 40.677,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Rockaway Beach",
+      "lon": -73.816,
+      "lat": 40.586,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Far Rockaway",
+      "lon": -73.755,
+      "lat": 40.603,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "JFK Airport",
+      "lon": -73.782,
+      "lat": 40.644,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "LaGuardia Airport",
+      "lon": -73.874,
+      "lat": 40.776,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Mott Haven",
+      "lon": -73.923,
+      "lat": 40.809,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Yankee Stadium · Concourse",
+      "lon": -73.926,
+      "lat": 40.828,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Fordham",
+      "lon": -73.897,
+      "lat": 40.861,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Riverdale",
+      "lon": -73.912,
+      "lat": 40.89,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Kingsbridge",
+      "lon": -73.902,
+      "lat": 40.881,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Pelham Bay",
+      "lon": -73.833,
+      "lat": 40.85,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Throgs Neck",
+      "lon": -73.82,
+      "lat": 40.818,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "City Island",
+      "lon": -73.787,
+      "lat": 40.847,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Co-op City",
+      "lon": -73.829,
+      "lat": 40.874,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Parkchester",
+      "lon": -73.861,
+      "lat": 40.833,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Hunts Point",
+      "lon": -73.884,
+      "lat": 40.812,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "St. George",
+      "lon": -74.077,
+      "lat": 40.643,
+      "kind": "hood",
+      "pri": 1
+    },
+    {
+      "name": "Stapleton",
+      "lon": -74.078,
+      "lat": 40.626,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "New Dorp",
+      "lon": -74.116,
+      "lat": 40.573,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Great Kills",
+      "lon": -74.151,
+      "lat": 40.554,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Tottenville",
+      "lon": -74.245,
+      "lat": 40.505,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "West Brighton",
+      "lon": -74.109,
+      "lat": 40.627,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Yonkers",
+      "lon": -73.899,
+      "lat": 40.931,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Mount Vernon",
+      "lon": -73.837,
+      "lat": 40.913,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "New Rochelle",
+      "lon": -73.783,
+      "lat": 40.911,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Larchmont",
+      "lon": -73.752,
+      "lat": 40.928,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Mamaroneck",
+      "lon": -73.733,
+      "lat": 40.949,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Rye",
+      "lon": -73.684,
+      "lat": 40.981,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Port Chester",
+      "lon": -73.665,
+      "lat": 40.999,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Scarsdale",
+      "lon": -73.784,
+      "lat": 41.005,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Bronxville",
+      "lon": -73.832,
+      "lat": 40.938,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Tuckahoe",
+      "lon": -73.827,
+      "lat": 40.95,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Hartsdale",
+      "lon": -73.798,
+      "lat": 41.011,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Harrison",
+      "lon": -73.713,
+      "lat": 40.969,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Tarrytown",
+      "lon": -73.858,
+      "lat": 41.076,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Sleepy Hollow",
+      "lon": -73.858,
+      "lat": 41.086,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Irvington",
+      "lon": -73.868,
+      "lat": 41.039,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Dobbs Ferry",
+      "lon": -73.872,
+      "lat": 41.014,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Hastings-on-Hudson",
+      "lon": -73.878,
+      "lat": 40.994,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Elmsford",
+      "lon": -73.82,
+      "lat": 41.055,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Valhalla",
+      "lon": -73.775,
+      "lat": 41.075,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Pleasantville",
+      "lon": -73.792,
+      "lat": 41.132,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Mount Kisco",
+      "lon": -73.727,
+      "lat": 41.204,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Bedford Hills",
+      "lon": -73.694,
+      "lat": 41.236,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Katonah",
+      "lon": -73.685,
+      "lat": 41.259,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Armonk",
+      "lon": -73.714,
+      "lat": 41.126,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Ossining",
+      "lon": -73.862,
+      "lat": 41.163,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Croton-on-Hudson",
+      "lon": -73.891,
+      "lat": 41.208,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Briarcliff Manor",
+      "lon": -73.824,
+      "lat": 41.146,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Peekskill",
+      "lon": -73.92,
+      "lat": 41.29,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Yorktown Heights",
+      "lon": -73.778,
+      "lat": 41.271,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Nyack",
+      "lon": -73.918,
+      "lat": 41.091,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Piermont",
+      "lon": -73.918,
+      "lat": 41.042,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Pearl River",
+      "lon": -74.022,
+      "lat": 41.059,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "New City",
+      "lon": -73.989,
+      "lat": 41.148,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Suffern",
+      "lon": -74.15,
+      "lat": 41.115,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Haverstraw",
+      "lon": -73.965,
+      "lat": 41.197,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Great Neck",
+      "lon": -73.726,
+      "lat": 40.787,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Port Washington",
+      "lon": -73.698,
+      "lat": 40.826,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Manhasset",
+      "lon": -73.7,
+      "lat": 40.798,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Roslyn",
+      "lon": -73.651,
+      "lat": 40.8,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Garden City",
+      "lon": -73.634,
+      "lat": 40.727,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Hempstead",
+      "lon": -73.619,
+      "lat": 40.706,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Mineola",
+      "lon": -73.641,
+      "lat": 40.749,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Westbury",
+      "lon": -73.588,
+      "lat": 40.756,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Hicksville",
+      "lon": -73.525,
+      "lat": 40.768,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Levittown",
+      "lon": -73.514,
+      "lat": 40.726,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Long Beach",
+      "lon": -73.658,
+      "lat": 40.588,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Rockville Centre",
+      "lon": -73.641,
+      "lat": 40.659,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Freeport",
+      "lon": -73.583,
+      "lat": 40.658,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Massapequa",
+      "lon": -73.474,
+      "lat": 40.681,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Oyster Bay",
+      "lon": -73.532,
+      "lat": 40.866,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Glen Cove",
+      "lon": -73.634,
+      "lat": 40.862,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Syosset",
+      "lon": -73.502,
+      "lat": 40.826,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Bethpage",
+      "lon": -73.482,
+      "lat": 40.744,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Valley Stream",
+      "lon": -73.708,
+      "lat": 40.664,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Huntington",
+      "lon": -73.426,
+      "lat": 40.868,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Babylon",
+      "lon": -73.326,
+      "lat": 40.696,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Bay Shore",
+      "lon": -73.245,
+      "lat": 40.725,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Islip",
+      "lon": -73.21,
+      "lat": 40.73,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Ronkonkoma",
+      "lon": -73.112,
+      "lat": 40.815,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Smithtown",
+      "lon": -73.2,
+      "lat": 40.856,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Stony Brook",
+      "lon": -73.128,
+      "lat": 40.906,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Port Jefferson",
+      "lon": -73.069,
+      "lat": 40.946,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Sayville",
+      "lon": -73.082,
+      "lat": 40.736,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Patchogue",
+      "lon": -73.015,
+      "lat": 40.765,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Commack",
+      "lon": -73.293,
+      "lat": 40.843,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Deer Park",
+      "lon": -73.329,
+      "lat": 40.762,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Jersey City",
+      "lon": -74.043,
+      "lat": 40.721,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Weehawken",
+      "lon": -74.02,
+      "lat": 40.769,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Union City",
+      "lon": -74.032,
+      "lat": 40.767,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Fort Lee",
+      "lon": -73.97,
+      "lat": 40.851,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Edgewater",
+      "lon": -73.974,
+      "lat": 40.827,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Englewood",
+      "lon": -73.973,
+      "lat": 40.893,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Hackensack",
+      "lon": -74.043,
+      "lat": 40.886,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Teaneck",
+      "lon": -74.012,
+      "lat": 40.891,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Paramus",
+      "lon": -74.075,
+      "lat": 40.945,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Ridgewood NJ",
+      "lon": -74.117,
+      "lat": 40.979,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Fair Lawn",
+      "lon": -74.132,
+      "lat": 40.94,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Paterson",
+      "lon": -74.172,
+      "lat": 40.917,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Clifton",
+      "lon": -74.164,
+      "lat": 40.858,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Passaic",
+      "lon": -74.129,
+      "lat": 40.857,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Rutherford",
+      "lon": -74.107,
+      "lat": 40.826,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Secaucus",
+      "lon": -74.057,
+      "lat": 40.79,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Newark",
+      "lon": -74.172,
+      "lat": 40.735,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Newark Airport",
+      "lon": -74.178,
+      "lat": 40.69,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Harrison NJ",
+      "lon": -74.156,
+      "lat": 40.746,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Kearny",
+      "lon": -74.145,
+      "lat": 40.768,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Bayonne",
+      "lon": -74.114,
+      "lat": 40.669,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Elizabeth",
+      "lon": -74.211,
+      "lat": 40.664,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Montclair",
+      "lon": -74.209,
+      "lat": 40.826,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Bloomfield",
+      "lon": -74.185,
+      "lat": 40.807,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "East Orange",
+      "lon": -74.205,
+      "lat": 40.767,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Livingston",
+      "lon": -74.315,
+      "lat": 40.796,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Millburn",
+      "lon": -74.304,
+      "lat": 40.73,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Summit",
+      "lon": -74.365,
+      "lat": 40.716,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Westfield",
+      "lon": -74.347,
+      "lat": 40.659,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Cranford",
+      "lon": -74.3,
+      "lat": 40.658,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Plainfield",
+      "lon": -74.407,
+      "lat": 40.634,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "New Brunswick",
+      "lon": -74.452,
+      "lat": 40.486,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Edison",
+      "lon": -74.412,
+      "lat": 40.519,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Woodbridge",
+      "lon": -74.285,
+      "lat": 40.558,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Perth Amboy",
+      "lon": -74.265,
+      "lat": 40.507,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Morristown",
+      "lon": -74.481,
+      "lat": 40.797,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Madison",
+      "lon": -74.417,
+      "lat": 40.76,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Wayne",
+      "lon": -74.277,
+      "lat": 40.925,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Mahwah",
+      "lon": -74.144,
+      "lat": 41.089,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Ramsey",
+      "lon": -74.141,
+      "lat": 41.057,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Greenwich",
+      "lon": -73.628,
+      "lat": 41.026,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Cos Cob",
+      "lon": -73.599,
+      "lat": 41.033,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Darien",
+      "lon": -73.469,
+      "lat": 41.078,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "New Canaan",
+      "lon": -73.495,
+      "lat": 41.147,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Norwalk",
+      "lon": -73.408,
+      "lat": 41.117,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Westport",
+      "lon": -73.358,
+      "lat": 41.141,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Fairfield",
+      "lon": -73.263,
+      "lat": 41.146,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Bridgeport",
+      "lon": -73.196,
+      "lat": 41.187,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Stratford",
+      "lon": -73.131,
+      "lat": 41.201,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Milford",
+      "lon": -73.057,
+      "lat": 41.222,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Shelton",
+      "lon": -73.093,
+      "lat": 41.316,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Wilton",
+      "lon": -73.438,
+      "lat": 41.195,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Ridgefield CT",
+      "lon": -73.498,
+      "lat": 41.281,
+      "kind": "city",
+      "pri": 3
+    }
+  ]
+}

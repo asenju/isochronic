@@ -1,0 +1,116 @@
+{
+  "crossings": [
+    {
+      "name": "Golden Gate Bridge path",
+      "a": [
+        -122.475,
+        37.8065
+      ],
+      "b": [
+        -122.4795,
+        37.8324
+      ],
+      "km": 2.7,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Richmond-San Rafael Bridge path",
+      "a": [
+        -122.475,
+        37.94
+      ],
+      "b": [
+        -122.407,
+        37.933
+      ],
+      "km": 8.0,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Dumbarton Bridge path",
+      "a": [
+        -122.153,
+        37.482
+      ],
+      "b": [
+        -122.055,
+        37.527
+      ],
+      "km": 7.0,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Carquinez Bridge path",
+      "a": [
+        -122.223,
+        38.053
+      ],
+      "b": [
+        -122.233,
+        38.067
+      ],
+      "km": 1.7,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Benicia-Martinez Bridge path",
+      "a": [
+        -122.123,
+        38.033
+      ],
+      "b": [
+        -122.118,
+        38.048
+      ],
+      "km": 2.8,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Bay Bridge east span path (to Treasure Island only)",
+      "a": [
+        -122.313,
+        37.823
+      ],
+      "b": [
+        -122.359,
+        37.813
+      ],
+      "km": 4.5,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Posey Tube path (Oakland-Alameda)",
+      "a": [
+        -122.275,
+        37.7945
+      ],
+      "b": [
+        -122.263,
+        37.783
+      ],
+      "km": 1.6,
+      "bike": true,
+      "walk": true
+    },
+    {
+      "name": "Park St Bridge (Oakland-Alameda)",
+      "a": [
+        -122.238,
+        37.777
+      ],
+      "b": [
+        -122.234,
+        37.771
+      ],
+      "km": 0.5,
+      "bike": true,
+      "walk": true
+    }
+  ]
+}

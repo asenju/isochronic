@@ -1,0 +1,861 @@
+{
+  "anchors": [
+    {
+      "name": "Embarcadero · SF",
+      "lon": -122.3969,
+      "lat": 37.7929
+    },
+    {
+      "name": "Mission District · SF",
+      "lon": -122.4185,
+      "lat": 37.7585
+    },
+    {
+      "name": "UCSF Mission Bay · SF",
+      "lon": -122.3905,
+      "lat": 37.7679
+    },
+    {
+      "name": "Downtown Oakland",
+      "lon": -122.2712,
+      "lat": 37.8044
+    },
+    {
+      "name": "Downtown Berkeley",
+      "lon": -122.268,
+      "lat": 37.8702
+    },
+    {
+      "name": "Meta HQ · Menlo Park",
+      "lon": -122.1477,
+      "lat": 37.4845
+    },
+    {
+      "name": "Stanford University",
+      "lon": -122.1697,
+      "lat": 37.4275
+    },
+    {
+      "name": "Googleplex · Mountain View",
+      "lon": -122.0841,
+      "lat": 37.422
+    },
+    {
+      "name": "Apple Park · Cupertino",
+      "lon": -122.009,
+      "lat": 37.3349
+    },
+    {
+      "name": "Downtown San Jose",
+      "lon": -121.8905,
+      "lat": 37.3361
+    }
+  ],
+  "places": [
+    {
+      "name": "Financial District",
+      "lon": -122.3996,
+      "lat": 37.7937,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "SoMa",
+      "lon": -122.4056,
+      "lat": 37.7785,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Mission",
+      "lon": -122.4185,
+      "lat": 37.7585,
+      "kind": "sf",
+      "pri": 1
+    },
+    {
+      "name": "Castro",
+      "lon": -122.435,
+      "lat": 37.7609,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Noe Valley",
+      "lon": -122.4331,
+      "lat": 37.7502,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Haight-Ashbury",
+      "lon": -122.4463,
+      "lat": 37.7692,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Hayes Valley",
+      "lon": -122.4244,
+      "lat": 37.7765,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "North Beach",
+      "lon": -122.4101,
+      "lat": 37.8002,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Marina",
+      "lon": -122.4368,
+      "lat": 37.8005,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Pacific Heights",
+      "lon": -122.4382,
+      "lat": 37.7925,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "Nob Hill",
+      "lon": -122.415,
+      "lat": 37.793,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "Russian Hill",
+      "lon": -122.418,
+      "lat": 37.801,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "Inner Richmond",
+      "lon": -122.4644,
+      "lat": 37.7806,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Outer Richmond",
+      "lon": -122.498,
+      "lat": 37.778,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Inner Sunset",
+      "lon": -122.4692,
+      "lat": 37.7601,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Outer Sunset",
+      "lon": -122.494,
+      "lat": 37.753,
+      "kind": "sf",
+      "pri": 1
+    },
+    {
+      "name": "West Portal",
+      "lon": -122.4665,
+      "lat": 37.7409,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "Glen Park",
+      "lon": -122.4337,
+      "lat": 37.7338,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "Bernal Heights",
+      "lon": -122.415,
+      "lat": 37.743,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Potrero Hill",
+      "lon": -122.407,
+      "lat": 37.76,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Dogpatch",
+      "lon": -122.3895,
+      "lat": 37.7585,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "Mission Bay",
+      "lon": -122.392,
+      "lat": 37.77,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "Bayview",
+      "lon": -122.392,
+      "lat": 37.73,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Excelsior",
+      "lon": -122.426,
+      "lat": 37.7245,
+      "kind": "sf",
+      "pri": 2
+    },
+    {
+      "name": "Ingleside",
+      "lon": -122.4549,
+      "lat": 37.7239,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "Treasure Island",
+      "lon": -122.371,
+      "lat": 37.8235,
+      "kind": "sf",
+      "pri": 3
+    },
+    {
+      "name": "Oakland",
+      "lon": -122.2712,
+      "lat": 37.8044,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "West Oakland",
+      "lon": -122.295,
+      "lat": 37.805,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Rockridge",
+      "lon": -122.2516,
+      "lat": 37.8442,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Temescal",
+      "lon": -122.263,
+      "lat": 37.834,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Grand Lake",
+      "lon": -122.244,
+      "lat": 37.811,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Fruitvale",
+      "lon": -122.224,
+      "lat": 37.775,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "East Oakland",
+      "lon": -122.175,
+      "lat": 37.757,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Montclair",
+      "lon": -122.209,
+      "lat": 37.828,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Piedmont",
+      "lon": -122.2316,
+      "lat": 37.8244,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Alameda",
+      "lon": -122.2416,
+      "lat": 37.7652,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Emeryville",
+      "lon": -122.2852,
+      "lat": 37.8313,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Berkeley",
+      "lon": -122.268,
+      "lat": 37.8702,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "North Berkeley",
+      "lon": -122.269,
+      "lat": 37.88,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Elmwood",
+      "lon": -122.253,
+      "lat": 37.858,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Albany",
+      "lon": -122.2978,
+      "lat": 37.8869,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "El Cerrito",
+      "lon": -122.3108,
+      "lat": 37.9161,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Richmond",
+      "lon": -122.3477,
+      "lat": 37.9358,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Pinole",
+      "lon": -122.2989,
+      "lat": 38.0044,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Hercules",
+      "lon": -122.2886,
+      "lat": 38.0171,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "San Leandro",
+      "lon": -122.1561,
+      "lat": 37.7249,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Castro Valley",
+      "lon": -122.0864,
+      "lat": 37.6941,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Hayward",
+      "lon": -122.0808,
+      "lat": 37.6688,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Union City",
+      "lon": -122.0438,
+      "lat": 37.5934,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Fremont",
+      "lon": -121.9886,
+      "lat": 37.5483,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Newark",
+      "lon": -122.0402,
+      "lat": 37.5297,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Milpitas",
+      "lon": -121.8996,
+      "lat": 37.4323,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Orinda",
+      "lon": -122.1802,
+      "lat": 37.8771,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Lafayette",
+      "lon": -122.118,
+      "lat": 37.8858,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Moraga",
+      "lon": -122.1297,
+      "lat": 37.835,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Walnut Creek",
+      "lon": -122.0652,
+      "lat": 37.9101,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Pleasant Hill",
+      "lon": -122.0608,
+      "lat": 37.948,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Concord",
+      "lon": -122.0311,
+      "lat": 37.9779,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Martinez",
+      "lon": -122.1341,
+      "lat": 38.0194,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Pittsburg",
+      "lon": -121.8847,
+      "lat": 38.028,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Antioch",
+      "lon": -121.8058,
+      "lat": 38.0049,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Brentwood",
+      "lon": -121.6958,
+      "lat": 37.9319,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Danville",
+      "lon": -121.9999,
+      "lat": 37.8216,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "San Ramon",
+      "lon": -121.978,
+      "lat": 37.7799,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Dublin",
+      "lon": -121.9358,
+      "lat": 37.7022,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Pleasanton",
+      "lon": -121.8747,
+      "lat": 37.6624,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Livermore",
+      "lon": -121.768,
+      "lat": 37.6819,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Daly City",
+      "lon": -122.4702,
+      "lat": 37.6879,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Brisbane",
+      "lon": -122.4,
+      "lat": 37.6808,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "South San Francisco",
+      "lon": -122.4077,
+      "lat": 37.6547,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "San Bruno",
+      "lon": -122.4111,
+      "lat": 37.6305,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Pacifica",
+      "lon": -122.4869,
+      "lat": 37.6138,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Millbrae",
+      "lon": -122.3872,
+      "lat": 37.5985,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Burlingame",
+      "lon": -122.3481,
+      "lat": 37.5779,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Hillsborough",
+      "lon": -122.3794,
+      "lat": 37.5741,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "San Mateo",
+      "lon": -122.3255,
+      "lat": 37.563,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Foster City",
+      "lon": -122.2711,
+      "lat": 37.5585,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Belmont",
+      "lon": -122.2758,
+      "lat": 37.5202,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "San Carlos",
+      "lon": -122.2605,
+      "lat": 37.5072,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Redwood City",
+      "lon": -122.2364,
+      "lat": 37.4852,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Woodside",
+      "lon": -122.254,
+      "lat": 37.43,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Atherton",
+      "lon": -122.1977,
+      "lat": 37.4613,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Menlo Park",
+      "lon": -122.1817,
+      "lat": 37.453,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "East Palo Alto",
+      "lon": -122.1411,
+      "lat": 37.4688,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Palo Alto",
+      "lon": -122.1607,
+      "lat": 37.4443,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Stanford",
+      "lon": -122.1697,
+      "lat": 37.4275,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "Los Altos",
+      "lon": -122.1141,
+      "lat": 37.3852,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Mountain View",
+      "lon": -122.0819,
+      "lat": 37.3894,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Sunnyvale",
+      "lon": -122.0383,
+      "lat": 37.3713,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Cupertino",
+      "lon": -122.0322,
+      "lat": 37.323,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Saratoga",
+      "lon": -122.023,
+      "lat": 37.2638,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Campbell",
+      "lon": -121.95,
+      "lat": 37.2872,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Los Gatos",
+      "lon": -121.9747,
+      "lat": 37.2266,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Santa Clara",
+      "lon": -121.9552,
+      "lat": 37.3541,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "San Jose",
+      "lon": -121.8905,
+      "lat": 37.3361,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Willow Glen",
+      "lon": -121.899,
+      "lat": 37.3089,
+      "kind": "hood",
+      "pri": 2
+    },
+    {
+      "name": "North San Jose",
+      "lon": -121.945,
+      "lat": 37.404,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Berryessa",
+      "lon": -121.875,
+      "lat": 37.368,
+      "kind": "hood",
+      "pri": 3
+    },
+    {
+      "name": "Half Moon Bay",
+      "lon": -122.4286,
+      "lat": 37.4636,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Sausalito",
+      "lon": -122.4853,
+      "lat": 37.8591,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Mill Valley",
+      "lon": -122.545,
+      "lat": 37.906,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Tiburon",
+      "lon": -122.4566,
+      "lat": 37.8736,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Corte Madera",
+      "lon": -122.5275,
+      "lat": 37.9255,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Larkspur",
+      "lon": -122.5353,
+      "lat": 37.9341,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "San Anselmo",
+      "lon": -122.5616,
+      "lat": 37.9747,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Fairfax",
+      "lon": -122.5889,
+      "lat": 37.9871,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "San Rafael",
+      "lon": -122.5311,
+      "lat": 37.9735,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Novato",
+      "lon": -122.5697,
+      "lat": 38.1074,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Petaluma",
+      "lon": -122.6367,
+      "lat": 38.2324,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Sonoma",
+      "lon": -122.458,
+      "lat": 38.2919,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Napa",
+      "lon": -122.2869,
+      "lat": 38.2975,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "American Canyon",
+      "lon": -122.2608,
+      "lat": 38.1749,
+      "kind": "city",
+      "pri": 3
+    },
+    {
+      "name": "Vallejo",
+      "lon": -122.2566,
+      "lat": 38.1041,
+      "kind": "city",
+      "pri": 1
+    },
+    {
+      "name": "Benicia",
+      "lon": -122.1586,
+      "lat": 38.0494,
+      "kind": "city",
+      "pri": 2
+    },
+    {
+      "name": "Fairfield",
+      "lon": -122.04,
+      "lat": 38.2494,
+      "kind": "city",
+      "pri": 1
+    }
+  ]
+}
