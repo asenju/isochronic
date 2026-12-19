@@ -1,12 +1,17 @@
 # Isochronic
 
+[![Tests](https://github.com/asenju/isochronic/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/asenju/isochronic/actions/workflows/tests.yml)
+
 How far can you get from Grand Central in 45 minutes? Pick a landmark in Greater New York or the San Francisco Bay Area and see how far you can travel by car, transit, bike or on foot. Drag the time slider to see which neighborhoods come within reach.
 
-![Isochronic showing travel-time contours, a destination pin and nearby places ranked by minutes](docs/preview.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/preview.png">
+  <img src="docs/demo.gif" alt="Dragging the slider from 25 to 60 minutes expands the area reachable by transit from Grand Central.">
+</picture>
 
 ## Run locally
 
-Start a static server from the repository root with Python 3.
+[Download the map and data](https://github.com/asenju/isochronic/releases/latest/download/isochronic.zip) and extract the ZIP, or clone this repository. Open a terminal in the folder containing `index.html`. Start a local server with Python 3.
 
 ```sh
 python3 -m http.server 8847 --bind 127.0.0.1
