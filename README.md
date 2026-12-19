@@ -21,7 +21,15 @@ Open [the atlas](http://127.0.0.1:8847/) or start with [45 minutes by transit fr
 - Press **1** for driving, **2** for transit, **3** for biking or **4** for walking. Press **R** to switch between midday and rush hour for driving or transit.
 - Select a nearby place to center the map on it. When the map has keyboard focus, use the arrow keys to pan, **+** and **−** to zoom and **Enter** to place the pin at the center.
 
-The URL stores your pin and travel settings. A custom pin includes its coordinates, so check the link before sharing it.
+## Try a Bay Area trip
+
+Open [the Embarcadero example](http://127.0.0.1:8847/#reg=bayarea&m=drive&r=0&dir=to&t=60&a=0). The line shows how far you could drive in an hour at midday. Switch to **Rush hour** to see how the boundary changes.
+
+![Bay Area travel times for a midday drive to the Embarcadero](docs/bay-area.png)
+
+## Sharing a map
+
+The app calculates routes in your browser. The part of the link after `#` records the region, travel settings and pin. If you drop a custom pin, anyone who receives the link can read its coordinates. To share a general area, choose a nearby landmark from the destination list first. That replaces the coordinates with a landmark number.
 
 ## How it works
 
