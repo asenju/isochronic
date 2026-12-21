@@ -58,3 +58,12 @@ for (const { id, name, dir } of read("data/regions.json").regions) {
     });
   }
 }
+
+test("diagonal contours use the center value to decide which corners to isolate", () => {
+  const topLeftAndBottomRight = [0.5, 0.75, 0.75, 0.5, 1.5, 1.25, 1.25, 1.5];
+  const topRightAndBottomLeft = [1.25, 0.5, 1.5, 0.75, 0.5, 1.25, 0.75, 1.5];
+  assert.deepEqual(contourSegments([1, 5, 5, 1], 2, 2, 2), topLeftAndBottomRight);
+  assert.deepEqual(contourSegments([1, 5, 5, 1], 2, 2, 4), topRightAndBottomLeft);
+  assert.deepEqual(contourSegments([5, 1, 1, 5], 2, 2, 2), topRightAndBottomLeft);
+  assert.deepEqual(contourSegments([5, 1, 1, 5], 2, 2, 4), topLeftAndBottomRight);
+});

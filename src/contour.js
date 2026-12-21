@@ -41,7 +41,7 @@ export function contourSegments(field, cols, rows, T) {
         case 5: case 10: {
           const center = (v0 + v1 + v2 + v3) / 4;
           const inside = center < T;
-          if ((m === 5) === inside) {
+          if ((v0 < T) !== inside) {
             put(left(), top());
             put(right(), bottom());
           } else {
