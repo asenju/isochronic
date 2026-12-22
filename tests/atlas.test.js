@@ -112,6 +112,17 @@ for (const { id, name, dir } of read("data/regions.json").regions) {
     }
   });
 
+  if (id === "bayarea") {
+    test("Transit from the Outer Sunset to the Embarcadero rides Muni Metro", () => {
+      for (const rush of [false, true]) {
+        const result = router.run(destination, "transit", rush);
+        const trip = router.breakdown(result, nearestLandCell(grid, -122.4944, 37.7554));
+        assert.ok(trip.total > 40 && trip.total < 65, String(trip.total));
+        assert.ok(trip.legs.some((leg) => leg.kind === "ride" && leg.name.startsWith("Muni N")));
+      }
+    });
+  }
+
   if (id !== "nyc") continue;
   for (const [place, lon, lat] of [["Gantry Plaza", -73.9585, 40.7455], ["Hunters Point South", -73.9612, 40.7396]]) {
     test("Transit from " + place + " to the UN rides across the East River", () => {

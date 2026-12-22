@@ -42,7 +42,7 @@ The app calculates routes in your browser. The part of the link after `#` record
 
 The browser builds a graph on a grid of roughly 400-meter cells. It connects the grid to highways, train stations, ferry terminals and selected bridge crossings. One run of [Dijkstra’s algorithm](src/dijkstra.js) computes travel times across the region. [Marching squares](src/contour.js) converts those times into contour lines on the canvas.
 
-Use the estimates to compare neighborhoods. The model treats both directions alike and approximates local streets and hills. It estimates waits from published schedules and uses typical traffic by corridor. It omits Muni, all other buses and light rail, and NJ Transit rail. The data is a 2026 snapshot, so check current schedules and routes before you travel.
+Use the estimates to compare neighborhoods. The model treats both directions alike and approximates local streets and hills. It estimates waits from published schedules and uses typical traffic by corridor. It omits buses, cable cars, NJ Transit rail, and light rail and streetcars other than Muni Metro. The data is a 2026 snapshot, so check current schedules and routes before you travel.
 
 ## Data and credits
 
@@ -50,7 +50,7 @@ Use the estimates to compare neighborhoods. The model treats both directions ali
 | --- | --- |
 | Highways | Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The derived road networks in `drivenet.json` and `freeways_render.json` are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
 | Land and water | MTC/ABAG shoreline boundaries and the U.S. Census Bureau’s 2023 cartographic boundaries and TIGER/Line area water data. |
-| Bay Area transit | BART, Caltrain, SMART, San Francisco Bay Ferry and Golden Gate Ferry. The [June 2026 snapshot](data/bayarea/transit.json) includes feed URLs and service dates. |
+| Bay Area transit | BART, Caltrain, SMART, San Francisco Bay Ferry and Golden Gate Ferry from June 2026, and Muni Metro from December 2026. The [snapshot](data/bayarea/transit.json) includes feed URLs, service dates and the City and County of San Francisco’s notice for the Muni data. |
 | New York transit | MTA subway, Long Island Rail Road, Metro-North, PATH, NYC Ferry and Staten Island Ferry. The [July 2026 snapshot](data/nyc/transit.json) includes feed URLs and service dates. |
 | Traffic | OSRM route comparisons and reports from INRIX, TomTom, Caltrans, MTC and CTDOT informed the traffic model. See the rush-hour multipliers for the [Bay Area](data/bayarea/rush.json) and [New York](data/nyc/rush.json). |
 
