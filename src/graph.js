@@ -71,6 +71,18 @@ export function nearestLandCell(grid, lon, lat, maxRing = 14) {
   return -1;
 }
 
+// True if the straight walk from cell (r0, c0) to the cell dr, dc away crosses only
+// ordinary land (cell value 1), with no water, hills or marsh in the way.
+function openGround(grid, r0, c0, dr, dc) {
+  const steps = Math.max(Math.abs(dr), Math.abs(dc));
+  for (let k = 0; k <= steps; k++) {
+    const r = r0 + Math.round((dr * k) / steps);
+    const c = c0 + Math.round((dc * k) / steps);
+    if (grid.cells[r * grid.cols + c] !== 1) return false;
+  }
+  return true;
+}
+
 export function buildGraph(data, mode, rush) {
   const { grid, transit, drivenet, crossings, rushFactors } = data;
   const cols = grid.cols;
@@ -224,11 +236,13 @@ export function buildGraph(data, mode, rush) {
 
     for (const sys of transit.systems) {
       const stById = new Map(sys.stations.map((s) => [s.id, s]));
-      // street nodes + walk access
+      // street nodes + walk access: straight links over open ground only; the grid
+      // handles walks around water and over slower terrain
       for (const st of sys.stations) {
         const node = extraNode(st.lon, st.lat, "station", st.name);
         stationStreet.set(st.id, node);
-        const ci = nearestLandCell(grid, st.lon, st.lat, 6);
+        const [lon, lat] = CFG.transit.walkFrom[st.id] || [st.lon, st.lat];
+        const ci = nearestLandCell(grid, lon, lat, 6);
         if (ci < 0) continue;
         const r0 = Math.floor(ci / cols);
         const c0 = ci % cols;
@@ -241,9 +255,9 @@ export function buildGraph(data, mode, rush) {
             const c = c0 + dc;
             if (r < 0 || r >= rows || c < 0 || c >= cols) continue;
             const j = r * cols + c;
-            if (cells[j] === 0) continue;
             const d = Math.hypot(dr, dc) * km;
             if (d > CFG.transit.accessKm) continue;
+            if (j !== ci && !openGround(grid, r0, c0, dr, dc)) continue;
             const t = Math.max((d / CFG.speeds.walk) * 60, 0.5);
             edge(node, j, t, walkLab);
           }

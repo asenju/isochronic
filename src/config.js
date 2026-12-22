@@ -21,6 +21,12 @@ export const CFG = {
     boardMin: 1.0,        // street to platform
     waitCapPeak: 12,      // riders time long-headway trips; cap expected wait
     waitCapOff: 16,
+    // The land cell nearest these stations is across the water. Start the walk
+    // from this point on the station's own side instead.
+    walkFrom: {
+      "ferry:alameda-main-street": [-122.2945, 37.7885], // not Oakland
+      "mnr:184": [-73.9285, 40.836], // Highbridge Yard: the Bronx, not Manhattan
+    },
   },
 
   maxMinutes: 95,

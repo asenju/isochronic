@@ -3,11 +3,26 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Router } from "../src/router.js";
 import { nearestLandCell } from "../src/graph.js";
+import { dijkstra } from "../src/dijkstra.js";
 import { contourSegments } from "../src/contour.js";
 
 function read(path) {
   return JSON.parse(readFileSync(new URL("../" + path, import.meta.url), "utf8"));
 }
+
+// A point on the same side of the water as the station.
+const stationBanks = {
+  bayarea: [
+    ["Alameda Main Street", -122.2945, 37.7885],
+    ["Mare Island (Vallejo)", -122.273, 38.103],
+    ["Angel Island Ferry Landing", -122.432, 37.867],
+  ],
+  nyc: [
+    ["Highbridge Yard", -73.9285, 40.836],
+    ["Roosevelt Island", -73.951, 40.76],
+    ["Gov. Island/Yankee Pier", -74.017, 40.6895],
+  ],
+};
 
 for (const { id, name, dir } of read("data/regions.json").regions) {
   const layer = (file) => read(dir + "/" + file + ".json");
@@ -54,6 +69,56 @@ for (const { id, name, dir } of read("data/regions.json").regions) {
         const contour = contourSegments(result.dist, grid.cols, grid.rows, 30);
         assert.ok(contour.length && contour.length % 4 === 0);
         assert.ok(contour.every(Number.isFinite));
+      }
+    });
+  }
+
+  // Each station with its walking links as [minutes, cell], nearest cell first.
+  function stationLinks() {
+    const g = router.graph("transit", false);
+    const stations = [];
+    for (let n = g.N0; n < g.N; n++) {
+      if (g.kindOf(n) !== "station") continue;
+      const links = [];
+      for (let e = g.off[n]; e < g.off[n + 1]; e++) {
+        if (g.to[e] < g.N0) links.push([g.w[e], g.to[e]]);
+      }
+      links.sort((a, b) => a[0] - b[0]);
+      stations.push({ name: g.nameOf(n), pos: g.posOf(n), links });
+    }
+    return stations;
+  }
+
+  test(name + " station walks are no faster than the walking grid", () => {
+    const walk = router.graph("walk", false);
+    const shortcuts = new Set();
+    for (const { name, pos, links } of stationLinks()) {
+      assert.equal(links.length > 0, nearestLandCell(grid, ...pos, 6) >= 0, name);
+      if (!links.length) continue; // off the map
+      const { dist } = dijkstra(walk, [[links[0][1], 0]], 31);
+      if (links.some(([minutes, cell]) => dist[cell] > minutes + 3)) shortcuts.add(name);
+    }
+    assert.deepEqual([...shortcuts], []);
+  });
+
+  test(name + " stations connect to their own side of the water", () => {
+    const stations = stationLinks();
+    for (const [station, lon, lat] of stationBanks[id]) {
+      const matches = stations.filter((s) => s.name === station);
+      assert.ok(matches.length, station);
+      for (const { links } of matches) {
+        assert.equal(links[0][1], nearestLandCell(grid, lon, lat), station);
+      }
+    }
+  });
+
+  if (id !== "nyc") continue;
+  for (const [place, lon, lat] of [["Gantry Plaza", -73.9585, 40.7455], ["Hunters Point South", -73.9612, 40.7396]]) {
+    test("Transit from " + place + " to the UN rides across the East River", () => {
+      for (const rush of [false, true]) {
+        const result = router.run({ lon: -73.969, lat: 40.749 }, "transit", rush);
+        const trip = router.breakdown(result, nearestLandCell(grid, lon, lat));
+        assert.ok(trip.legs.some((leg) => leg.kind === "ride"));
       }
     });
   }
