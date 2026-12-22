@@ -219,6 +219,7 @@ async function boot() {
     },
     setDir(dir) {
       state.dir = dir;
+      if (tapped) clearHover();
       updateStats(placeTimeMap());
       ui.syncControls();
       updateHash();
@@ -255,6 +256,11 @@ async function boot() {
       scene.view.cx = wx;
       scene.view.cy = wy;
       scene.view.scale = Math.max(scene.view.scale, scene.minScale * 3.2);
+      if (ui.phone.matches) {
+        // center it in the strip of map above the open sheet
+        const covered = window.innerHeight - ui.root.getBoundingClientRect().top;
+        scene.view.cy += (covered * scene.dpr) / 2 / scene.view.scale;
+      }
       scene.invalidate();
     },
     openAbout,
@@ -262,6 +268,16 @@ async function boot() {
   };
 
   const ui = new UI(document.getElementById("panel"), state, cb);
+  document.getElementById("panelCollapse").addEventListener("click", () => tapped && clearHover());
+
+  // keep the map and scale bar clear of the phone bar
+  function fitPhoneBar() {
+    ui.arrange();
+    const bar = ui.barHeight();
+    scene.bottomInset = bar && bar + overlay.clientHeight - window.innerHeight;
+  }
+  fitPhoneBar();
+  if (scene.bottomInset) scene.fit();
 
   // a quick veil for mode/rush switches (graph builds can take ~200ms first time)
   function veilCompute(fn) {
@@ -318,7 +334,7 @@ async function boot() {
       tooltip.hide();
       return;
     }
-    hover(e.clientX, e.clientY);
+    if (e.pointerType !== "touch") hover(e.clientX, e.clientY);
   });
 
   const endPointer = (e) => {
@@ -327,14 +343,20 @@ async function boot() {
     if (pointers.size < 2) pinch0 = null;
     if (pointers.size === 0) {
       if (known && panState && moved < 6 && e.type === "pointerup") {
-        const [lon, lat] = scene.screenToLonLat(e.clientX, e.clientY);
-        if (pin(lon, lat)) recompute();
+        if (e.pointerType === "touch") {
+          hover(e.clientX, e.clientY, true);
+        } else {
+          const [lon, lat] = scene.screenToLonLat(e.clientX, e.clientY);
+          if (pin(lon, lat)) recompute();
+        }
       }
       panState = null;
     }
   };
   overlay.addEventListener("pointerup", endPointer);
   overlay.addEventListener("pointercancel", endPointer);
+  // no mouse events after a tap: they would take focus from the trip card
+  overlay.addEventListener("touchend", (e) => e.preventDefault());
 
   function zoomAt(px, py, newScale) {
     const [wx, wy] = scene.screenToWorld(px, py);
@@ -387,23 +409,48 @@ async function boot() {
 
   function clearHover() {
     hoverPending = null;
+    tapped = null;
     tooltip.hide();
     scene.setHoverPath(null);
   }
-  overlay.addEventListener("mouseleave", clearHover);
+  // With a mouse resting on the map, touching the card's button counts as the mouse leaving.
+  overlay.addEventListener("mouseleave", () => tapped || clearHover());
 
   let hoverPending = null;
-  function hover(px, py) {
-    hoverPending = [px, py];
+  function hover(px, py, tap = false) {
+    hoverPending = [px, py, tap];
     requestFrame();
+  }
+
+  // On touch, a tap opens a trip card and the pin moves from the card's button.
+  let tapped = null; // [lon, lat] of the open card
+  tooltip.el.addEventListener("click", (e) => {
+    if (!tapped || !e.target.closest(".tt-pin")) return;
+    if (pin(...tapped)) recompute();
+    overlay.focus();
+  });
+
+  function showTrip(px, py, html, tap) {
+    if (!tap) return tooltip.show(px, py, html);
+    const phone = ui.phone.matches;
+    if (phone) ui.setCollapsed(true);
+    const bar = getComputedStyle(document.getElementById("panelBar"));
+    tooltip.showCard(px, py, `${html}<button type="button" class="tt-pin">Set pin here</button>`, {
+      left: phone ? parseFloat(bar.paddingLeft) : 8,
+      right: window.innerWidth - (phone ? parseFloat(bar.paddingRight) : 8),
+      top: phone ? document.querySelector(".credits").getBoundingClientRect().bottom + 8 : 8,
+      bottom: window.innerHeight - ui.barHeight() - 8,
+    });
+    tooltip.el.focus({ preventScroll: true });
   }
 
   function processHover() {
     if (!hoverPending || !res) return;
-    const [px, py] = hoverPending;
+    const [px, py, tap] = hoverPending;
     hoverPending = null;
     const [lon, lat] = scene.screenToLonLat(px, py);
-    const cell = cellOf(grid, lon, lat);
+    const cell = tap ? nearestLandCell(grid, lon, lat, 4) : cellOf(grid, lon, lat);
+    tapped = tap && cell >= 0 ? [lon, lat] : null;
     if (cell < 0 || grid.cells[cell] === 0) {
       tooltip.hide();
       scene.setHoverPath(null);
@@ -416,7 +463,7 @@ async function boot() {
       ? `${fromMode ? "to" : "from"} near <b>${near}</b>`
       : fromMode ? "to here" : "from here";
     if (!isFinite(t)) {
-      tooltip.show(px, py, `<div class="tt-head"><span class="tt-time">No route</span> ${hereTxt}</div><div class="tt-sub">beyond the ${CFG.maxMinutes}-minute horizon by ${MODE_LABEL[state.mode].toLowerCase()}</div>`);
+      showTrip(px, py, `<div class="tt-head" id="ttHead"><span class="tt-time">No route</span> ${hereTxt}</div><div class="tt-sub">beyond the ${CFG.maxMinutes}-minute horizon by ${MODE_LABEL[state.mode].toLowerCase()}</div>`, tap);
       scene.setHoverPath(null);
       return;
     }
@@ -432,12 +479,13 @@ async function boot() {
           .map((l) => ({ ...l, fromName: l.toName, toName: l.fromName })),
       };
     }
-    tooltip.show(
+    showTrip(
       px,
       py,
-      `<div class="tt-head"><span class="tt-time">${Math.round(t)} min</span> ${hereTxt}</div>
+      `<div class="tt-head" id="ttHead"><span class="tt-time">${Math.round(t)} min</span> ${hereTxt}</div>
        <div class="tt-sub">${fromMode ? "from" : "to"} ${escHTML(state.destName)} · ${MODE_LABEL[state.mode].toLowerCase()}${state.rush && ["drive", "transit"].includes(state.mode) ? " · rush" : ""}</div>
-       <div class="tt-legs">${legHTML(bd)}</div>`
+       <div class="tt-legs">${legHTML(bd)}</div>`,
+      tap
     );
   }
 
@@ -452,7 +500,10 @@ async function boot() {
 
   let lastW = window.innerWidth;
   let lastH = window.innerHeight;
+  ui.phone.addEventListener("change", fitPhoneBar);
   window.addEventListener("resize", () => {
+    if (tapped) clearHover();
+    fitPhoneBar();
     scene.resize();
     // big viewport jumps (window moved between monitors, dev-tools emulation)
     // deserve a re-fit; small nudges keep the user's pan/zoom

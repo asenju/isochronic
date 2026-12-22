@@ -90,7 +90,7 @@ export class Router {
       leg.toName = g.nameOf(leg.to);
       out.push(leg);
     }
-    return { legs: out, total: dist[fromCell], path: this.pathPoints(res, fromCell) };
+    return { mode: res.mode, legs: out, total: dist[fromCell], path: this.pathPoints(res, fromCell) };
   }
 
   pathPoints(res, fromCell) {

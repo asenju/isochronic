@@ -1,0 +1,58 @@
+{
+  "drive": {
+    "source": "OSRM",
+    "pairs": [
+      {"name": "Embarcadero to Downtown Oakland", "from": [-122.397, 37.793], "to": [-122.2712, 37.8044], "minutes": 17.2},
+      {"name": "Embarcadero to Downtown Berkeley", "from": [-122.397, 37.793], "to": [-122.268, 37.8702], "minutes": 22.0},
+      {"name": "Embarcadero to Walnut Creek", "from": [-122.397, 37.793], "to": [-122.0652, 37.9101], "minutes": 33.0},
+      {"name": "Embarcadero to Concord", "from": [-122.397, 37.793], "to": [-122.0311, 37.9779], "minutes": 39.2},
+      {"name": "Embarcadero to Antioch", "from": [-122.397, 37.793], "to": [-121.8058, 38.0049], "minutes": 55.3},
+      {"name": "Embarcadero to San Leandro", "from": [-122.397, 37.793], "to": [-122.1561, 37.7249], "minutes": 28.9},
+      {"name": "Embarcadero to Hayward", "from": [-122.397, 37.793], "to": [-122.0808, 37.6688], "minutes": 34.9},
+      {"name": "Embarcadero to Fremont", "from": [-122.397, 37.793], "to": [-121.9886, 37.5483], "minutes": 47.7},
+      {"name": "Embarcadero to Dublin", "from": [-122.397, 37.793], "to": [-121.9358, 37.7022], "minutes": 41.7},
+      {"name": "Embarcadero to Livermore", "from": [-122.397, 37.793], "to": [-121.768, 37.6819], "minutes": 53.8},
+      {"name": "Embarcadero to Daly City", "from": [-122.397, 37.793], "to": [-122.4702, 37.6879], "minutes": 16.2},
+      {"name": "Embarcadero to SFO", "from": [-122.397, 37.793], "to": [-122.3789, 37.6213], "minutes": 22.8},
+      {"name": "Embarcadero to San Mateo", "from": [-122.397, 37.793], "to": [-122.3255, 37.563], "minutes": 28.4},
+      {"name": "Embarcadero to Redwood City", "from": [-122.397, 37.793], "to": [-122.2364, 37.4852], "minutes": 36.9},
+      {"name": "Embarcadero to Palo Alto", "from": [-122.397, 37.793], "to": [-122.1607, 37.4443], "minutes": 46.7},
+      {"name": "Embarcadero to Mountain View", "from": [-122.397, 37.793], "to": [-122.0819, 37.3894], "minutes": 51.2},
+      {"name": "Embarcadero to Cupertino", "from": [-122.397, 37.793], "to": [-122.0322, 37.323], "minutes": 56.8},
+      {"name": "Embarcadero to Downtown San Jose", "from": [-122.397, 37.793], "to": [-121.8905, 37.3361], "minutes": 63.3},
+      {"name": "Embarcadero to Half Moon Bay", "from": [-122.397, 37.793], "to": [-122.4286, 37.4636], "minutes": 44.5},
+      {"name": "Embarcadero to Pacifica", "from": [-122.397, 37.793], "to": [-122.4869, 37.6138], "minutes": 22.6},
+      {"name": "Embarcadero to Sausalito", "from": [-122.397, 37.793], "to": [-122.4853, 37.8591], "minutes": 21.6},
+      {"name": "Embarcadero to Mill Valley", "from": [-122.397, 37.793], "to": [-122.545, 37.906], "minutes": 29.3},
+      {"name": "Embarcadero to San Rafael", "from": [-122.397, 37.793], "to": [-122.5311, 37.9735], "minutes": 32.8},
+      {"name": "Embarcadero to Novato", "from": [-122.397, 37.793], "to": [-122.5697, 38.1074], "minutes": 45.0},
+      {"name": "Embarcadero to Vallejo", "from": [-122.397, 37.793], "to": [-122.2566, 38.1041], "minutes": 41.2},
+      {"name": "Embarcadero to Richmond", "from": [-122.397, 37.793], "to": [-122.3477, 37.9358], "minutes": 24.2},
+      {"name": "Embarcadero to Alameda", "from": [-122.397, 37.793], "to": [-122.2416, 37.7652], "minutes": 22.8},
+      {"name": "Embarcadero to Napa", "from": [-122.397, 37.793], "to": [-122.2869, 38.2975], "minutes": 61.0},
+      {"name": "Embarcadero to Petaluma", "from": [-122.397, 37.793], "to": [-122.6367, 38.2324], "minutes": 58.1},
+      {"name": "Outer Sunset to Embarcadero", "from": [-122.494, 37.76], "to": [-122.397, 37.793], "minutes": 18.5},
+      {"name": "Mission to Embarcadero", "from": [-122.418, 37.76], "to": [-122.397, 37.793], "minutes": 10.0},
+      {"name": "Berkeley to Palo Alto", "from": [-122.268, 37.8702], "to": [-122.1607, 37.4443], "minutes": 57.8},
+      {"name": "Oakland to San Jose", "from": [-122.2712, 37.8044], "to": [-121.8905, 37.3361], "minutes": 53.2},
+      {"name": "Fremont to Palo Alto (Dumbarton)", "from": [-121.9886, 37.5483], "to": [-122.1607, 37.4443], "minutes": 28.3},
+      {"name": "San Rafael to Berkeley (Richmond Bridge)", "from": [-122.5311, 37.9735], "to": [-122.268, 37.8702], "minutes": 28.6},
+      {"name": "Hayward to San Mateo (San Mateo Bridge)", "from": [-122.0808, 37.6688], "to": [-122.3255, 37.563], "minutes": 23.3},
+      {"name": "Walnut Creek to San Jose", "from": [-122.0652, 37.9101], "to": [-121.8905, 37.3361], "minutes": 60.3},
+      {"name": "Vallejo to Walnut Creek", "from": [-122.2566, 38.1041], "to": [-122.0652, 37.9101], "minutes": 27.2}
+    ]
+  },
+  "bike": {
+    "source": "Valhalla",
+    "pairs": [
+      {"name": "Embarcadero to Mission", "from": [-122.397, 37.793], "to": [-122.418, 37.76], "minutes": 17.7},
+      {"name": "Embarcadero to Outer Sunset", "from": [-122.397, 37.793], "to": [-122.494, 37.76], "minutes": 40.3},
+      {"name": "Embarcadero to Sausalito (Golden Gate Bridge)", "from": [-122.397, 37.793], "to": [-122.4853, 37.8591], "minutes": 57.7},
+      {"name": "Downtown Berkeley to Downtown Oakland", "from": [-122.268, 37.8702], "to": [-122.2712, 37.8044], "minutes": 28.2},
+      {"name": "Downtown Oakland to Alameda", "from": [-122.2712, 37.8044], "to": [-122.2416, 37.7652], "minutes": 22.2},
+      {"name": "Palo Alto to Mountain View", "from": [-122.1607, 37.4443], "to": [-122.0819, 37.3894], "minutes": 37.4},
+      {"name": "San Jose to Santa Clara", "from": [-121.8905, 37.3361], "to": [-121.9552, 37.3541], "minutes": 24.8},
+      {"name": "Fremont to Palo Alto (Dumbarton path)", "from": [-121.9886, 37.5483], "to": [-122.1607, 37.4443], "minutes": 86.0}
+    ]
+  }
+}

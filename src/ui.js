@@ -20,6 +20,9 @@ export const MODE_LABEL = {
   walk: "Walk",
 };
 
+// Phones, upright or sideways. style.css uses the same query.
+const PHONE = "(max-width: 760px), (max-height: 500px) and (pointer: coarse)";
+
 const esc = (value) =>
   String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -34,6 +37,7 @@ export class UI {
     this.state = state;
     this.cb = cb;
     this.dialogStack = [];
+    this.phone = window.matchMedia(PHONE);
     this.build();
     this.bindPanelCollapse();
     this.bindDialogKeyboard();
@@ -113,6 +117,8 @@ export class UI {
       <button class="panel-collapse-toggle panel-collapse-toggle-left" id="panelCollapse" type="button" aria-controls="panel" aria-expanded="true" aria-label="Collapse navigation panel" title="Collapse navigation panel">
         <span aria-hidden="true">‹</span>
       </button>
+      <div class="panel-bar" id="panelBar"></div>
+      <div class="panel-body" id="panelBody">
       <div class="brand">
         <h1>Isochronic</h1>
         <p class="sub">${s.tagline || "Measured in minutes"}</p>
@@ -180,6 +186,7 @@ export class UI {
       <footer>
         <button class="linkish" id="aboutBtn">About the data & methodology</button>
       </footer>
+      </div>
     `;
 
     this.els = {
@@ -225,21 +232,50 @@ export class UI {
   }
 
   bindPanelCollapse() {
-    const button = document.getElementById("panelCollapse");
-    const narrow = window.matchMedia("(max-width: 760px)");
-    const setCollapsed = (collapsed) => {
-      document.body.classList.toggle("panel-left-collapsed", collapsed);
-      button.querySelector("span").textContent = collapsed ? "›" : "‹";
-      button.setAttribute("aria-expanded", String(!collapsed));
-      button.title = collapsed ? "Expand navigation panel" : "Collapse navigation panel";
-      button.setAttribute("aria-label", button.title);
-      this.root.scrollTop = 0;
-    };
-    button.addEventListener("click", () => {
-      setCollapsed(!document.body.classList.contains("panel-left-collapsed"));
+    document.getElementById("panelCollapse").addEventListener("click", () => {
+      this.setCollapsed(!document.body.classList.contains("panel-left-collapsed"));
     });
-    narrow.addEventListener("change", () => setCollapsed(narrow.matches));
-    setCollapsed(narrow.matches);
+    this.arrange();
+  }
+
+  setCollapsed(collapsed) {
+    const button = document.getElementById("panelCollapse");
+    document.body.classList.toggle("panel-left-collapsed", collapsed);
+    button.querySelector("span").textContent = collapsed ? "›" : "‹";
+    button.setAttribute("aria-expanded", String(!collapsed));
+    button.title = this.phone.matches
+      ? `${collapsed ? "More" : "Close"} settings and places`
+      : `${collapsed ? "Expand" : "Collapse"} navigation panel`;
+    button.setAttribute("aria-label", button.title);
+    this.root.scrollTop = 0;
+    document.getElementById("panelBody").scrollTop = 0;
+  }
+
+  // On phones the destination, mode and time slider move into a bar that stays on
+  // screen, and the rest of the panel becomes a sheet that opens from it.
+  arrange() {
+    const phone = this.phone.matches;
+    if (phone === this.arrangedForPhone) return;
+    this.arrangedForPhone = phone;
+    const find = (selector) => this.root.querySelector(selector);
+    const [toggle, dest, dialHead] = ["#panelCollapse", ".dest-row", ".dial-head"].map(find);
+    const { modes, dial } = this.els;
+    if (phone) {
+      find("#panelBar").append(dest, modes, dialHead, dial, toggle);
+    } else {
+      this.root.prepend(toggle);
+      this.els.dir.after(dest);
+      find(".commute-mode-label").after(modes);
+      find(".legend").before(dialHead, dial);
+    }
+    this.setCollapsed(phone);
+  }
+
+  // Height of the phone bar, with the strip below it for the home indicator.
+  barHeight() {
+    if (!this.phone.matches) return 0;
+    const body = document.getElementById("panelBody");
+    return document.getElementById("panelBar").offsetHeight + parseFloat(getComputedStyle(body).paddingBottom);
   }
 
   syncControls() {
@@ -254,10 +290,11 @@ export class UI {
       b.classList.toggle("on", selected);
       b.setAttribute("aria-pressed", String(selected));
     }
+    const move = window.matchMedia("(pointer: coarse)").matches ? "Tap the map, then “Set pin here”," : "Click anywhere";
     this.els.destHint.textContent =
       s.dir === "from"
-        ? "The map shows how far you can get from here. Click anywhere to move the start."
-        : "The map shows how long it takes to get here. Click anywhere to move the destination.";
+        ? `The map shows how far you can get from here. ${move} to move the start.`
+        : `The map shows how long it takes to get here. ${move} to move the destination.`;
     for (const b of this.els.modes.querySelectorAll("button")) {
       const selected = b.dataset.mode === s.mode;
       b.classList.toggle("on", selected);
@@ -326,7 +363,29 @@ export class Tooltip {
   show(x, y, html) {
     this.el.innerHTML = html;
     this.el.hidden = false;
+    this.el.classList.remove("tt-card");
+    this.el.style.maxHeight = "";
     this.place(x, y);
+  }
+  // After a tap: a card with a button, inside the given box. It goes beside the
+  // point if there is room, otherwise above or below it. On the smallest screens it
+  // may cover the point, so that the trip stays readable.
+  showCard(x, y, html, box) {
+    this.show(0, 0, html);
+    this.el.classList.add("tt-card");
+    const pad = 14;
+    const w = this.el.offsetWidth;
+    const right = x + pad + w <= box.right;
+    const left = x - pad - w >= box.left;
+    const above = Math.floor(y - pad - box.top);
+    const below = Math.floor(box.bottom - y - pad);
+    const full = Math.floor(box.bottom - box.top);
+    this.el.style.maxHeight = `${left || right ? full : Math.min(full, Math.max(above, below, 200))}px`;
+    const h = this.el.offsetHeight;
+    const lx = right ? x + pad : left ? x - pad - w : Math.min(Math.max(x - w / 2, box.left), box.right - w);
+    const ly = h <= below ? y + pad : left || right ? box.bottom - h : Math.max(box.top, y - pad - h);
+    this.el.style.left = `${lx}px`;
+    this.el.style.top = `${ly}px`;
   }
   place(x, y) {
     const pad = 14;
@@ -343,8 +402,11 @@ export class Tooltip {
   }
 }
 
+const legRow = (text, minutes) => `<div class="leg"><span>${text}</span><b>${minutes}′</b></div>`;
+
 export function legHTML(bd) {
   if (!bd) return "";
+  if (bd.mode === "drive") return driveRows(bd).map((row) => legRow(row.text, row.minutes)).join("");
   const rows = bd.legs
     .filter((l) => l.min > 0.4 || l.kind === "ride")
     .map((l) => {
@@ -359,43 +421,123 @@ export function legHTML(bd) {
         }
         case "walk": txt = "walk"; break;
         case "bike": txt = "ride"; break;
-        case "street": txt = "city streets"; break;
-        case "freeway": txt = `freeway · ${prettyCorridor(l.name)}`; break;
-        case "ramp": return "";
-        case "link": return "";
         case "board": case "alight": return "";
         case "crossing": txt = l.name; break;
         default: txt = l.name || l.kind;
       }
-      return `<div class="leg"><span>${txt}</span><b>${m}′</b></div>`;
+      return legRow(txt, m);
     })
     .filter(Boolean);
-  // merge display: collapse consecutive identical freeway rows happens upstream
   return rows.join("");
 }
 
+// Driving rows that add up to the trip time. Ramp and connector minutes count
+// toward the road they lead to, as do stretches of under a minute. Neighbouring
+// rows for the same road merge.
+function driveRows({ legs, total }) {
+  const ramps = "freeway ramps";
+  const fold = (rows, isMinor) => {
+    const out = [];
+    let minutes = 0;
+    for (const row of rows) {
+      minutes += row.minutes;
+      if (isMinor(row)) continue;
+      const last = out.at(-1);
+      if (last?.text === row.text) last.minutes += minutes;
+      else out.push({ text: row.text, minutes });
+      minutes = 0;
+    }
+    if (minutes && out.length) out.at(-1).minutes += minutes;
+    else if (minutes) out.push({ text: rows.at(-1).text, minutes });
+    return out;
+  };
+  const roads = legs.map((l) => {
+    const text = { street: "city streets", freeway: `freeway · ${prettyCorridor(l.name)}` }[l.kind] || ramps;
+    return { text, minutes: l.min };
+  });
+  const rows = fold(fold(roads, (row) => row.text === ramps), (row) => row.minutes < 1);
+  // the router adds this time at the destination, outside the legs
+  rows.push({ text: "park and walk", minutes: total - legs.reduce((sum, l) => sum + l.min, 0) });
+
+  // round the running total, not each row, so the rounded rows still add up
+  let elapsed = 0;
+  let shown = 0;
+  return rows
+    .map(({ text, minutes }) => {
+      elapsed += minutes;
+      const whole = Math.round(elapsed) - shown;
+      shown += whole;
+      return { text, minutes: whole };
+    })
+    .filter((row) => row.minutes > 0);
+}
+
+// Some corridors in drivenet.json group several roads, and the bridges include their
+// approaches. Those names cover each road that is at least a tenth of the length.
 const CORRIDOR_NAMES = {
-  bay_bridge: "Bay Bridge",
-  "80_berkeley": "I-80",
-  carquinez_80: "I-80 Carquinez",
+  // Bay Area
+  bay_bridge: "Bay Bridge / I-880",
+  "80_berkeley": "I-880 / I-80",
+  carquinez_80: "I-80 / I-780",
   "101_peninsula": "US-101",
   "280_peninsula": "I-280",
-  "880_east_bay": "I-880",
+  "880_east_bay": "I-980 / I-238",
   "580_tri_valley": "I-580",
-  richmond_bridge: "Richmond Bridge",
-  "24_caldecott": "CA-24 Caldecott",
+  richmond_bridge: "Richmond Bridge / I-580",
+  "24_caldecott": "CA-24 / CA-242",
   "680_corridor": "I-680",
   "101_marin": "US-101 Marin",
-  "92_san_mateo_bridge": "San Mateo Bridge",
+  "92_san_mateo_bridge": "San Mateo Bridge / CA-92",
   "92_east": "CA-92",
-  "84_dumbarton": "Dumbarton Bridge",
+  "84_dumbarton": "Dumbarton Bridge / CA-84",
   "84_other": "CA-84",
   "87_85_237_south_bay": "South Bay freeways",
   "17_santa_cruz": "CA-17",
   "37_north_bay": "CA-37",
-  "4_east_county": "CA-4",
-  "1_coastal": "CA-1",
-  other: "highway",
+  "4_east_county": "CA-4 / I-80",
+  "1_coastal": "CA-1 / 12 / 13 / 160",
+  // New York
+  holland_tunnel: "Holland Tunnel",
+  lincoln_tunnel: "Lincoln Tunnel",
+  queens_midtown_tunnel: "Queens-Midtown Tunnel",
+  hugh_carey_tunnel: "Hugh L. Carey Tunnel",
+  gwb: "George Washington Bridge / I-95",
+  verrazzano: "Verrazzano Bridge / I-278",
+  whitestone_throgs: "Whitestone / Throgs Neck / Clearview",
+  fdr_drive: "FDR / Harlem River Drive",
+  west_side_hwy: "West Side Highway",
+  henry_hudson_pkwy: "Henry Hudson Parkway / NY-9A",
+  cross_bronx: "I-95 / Cross Bronx",
+  deegan: "Major Deegan Expressway",
+  bruckner: "Bruckner Expressway",
+  bqe: "Brooklyn-Queens Expressway",
+  gowanus: "Gowanus Expressway",
+  belt_pkwy: "Belt Parkway",
+  lie: "Long Island Expressway",
+  gcp: "Grand Central / Jackie Robinson Parkway",
+  van_wyck: "Van Wyck / JFK Expressway",
+  cross_island_pkwy: "Cross Island Parkway",
+  northern_state_pkwy: "Northern State Parkway",
+  southern_state_pkwy: "Long Island parkways / NY-27",
+  sie: "Staten Island highways / NJ-440",
+  sprain_taconic: "Bronx River / Sprain / Taconic Parkway",
+  saw_mill_pkwy: "Saw Mill / Sunken Meadow Parkway",
+  hutchinson_pkwy: "Hutchinson River Parkway",
+  palisades_pkwy: "Palisades Parkway",
+  thruway_87_rockland: "New York Thruway",
+  i_287_westchester: "I-287",
+  i_684: "I-684",
+  merritt_15: "Merritt Parkway / CT-15",
+  i_95_ct: "I-95",
+  i_95_nj: "I-95 / New Jersey Turnpike",
+  gsp: "Garden State Parkway",
+  nj_route_3_495: "NJ-3 / NJ-495",
+  i_78_nj: "I-78",
+  i_80_nj: "I-80",
+  i_280_nj: "I-280",
+  // Both
+  link: "connector ramps",
+  other: "other highways",
 };
 export function prettyCorridor(c) {
   return CORRIDOR_NAMES[c] || c;

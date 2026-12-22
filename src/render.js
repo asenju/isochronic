@@ -65,6 +65,8 @@ export class Scene {
     this.markerAnimationEnd = 0;
     this.motionReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
 
+    this.bottomInset = 0; // CSS pixels at the bottom covered by the phone bar
+
     this.dirty = true;
     this.overlayDirty = true;
     this.onInvalidate = null;
@@ -178,14 +180,15 @@ export class Scene {
   fit() {
     const { width, height } = this.canvas;
     const wr = this.worldRect;
-    const panelPx = window.innerWidth <= 760 ? 0 : Math.min(350 * this.dpr, width * 0.42); // keep map clear of the panel
+    const insetPx = this.bottomInset * this.dpr;
+    const panelPx = window.innerWidth <= 760 || insetPx ? 0 : Math.min(350 * this.dpr, width * 0.42); // keep map clear of the panel
     const availW = width - panelPx - 30 * this.dpr;
-    const availH = height - 40 * this.dpr;
+    const availH = height - insetPx - 40 * this.dpr;
     const scale = Math.min(availW / wr.w, availH / wr.h);
     this.view.scale = scale;
     // park the map content to the right of the side panel
     this.view.cx = wr.x0 + wr.w / 2 - panelPx / 2 / scale;
-    this.view.cy = wr.y0 + wr.h / 2;
+    this.view.cy = wr.y0 + wr.h / 2 + insetPx / 2 / scale;
     this.minScale = scale * 0.75;
     this.maxScale = scale * 14;
   }
@@ -581,7 +584,7 @@ export class Scene {
     const km = steps.reduce((a, b) => (Math.abs(b - kmRaw) < Math.abs(a - kmRaw) ? b : a));
     const wpx = (km / kmPerUnit) * this.view.scale;
     const x = this.canvas.width - wpx - px(26);
-    const y = this.canvas.height - px(24);
+    const y = this.canvas.height - px(24 + this.bottomInset);
     ctx.strokeStyle = "rgba(220,228,250,0.55)";
     ctx.lineWidth = px(1.2);
     ctx.beginPath();

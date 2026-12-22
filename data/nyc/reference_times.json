@@ -1,0 +1,33 @@
+{
+  "drive": {
+    "source": "OSRM",
+    "pairs": [
+      {"name": "Midtown to White Plains", "from": [-73.977, 40.753], "to": [-73.763, 41.034], "minutes": 45.8},
+      {"name": "Midtown to Chappaqua", "from": [-73.977, 40.753], "to": [-73.766, 41.159], "minutes": 55.0},
+      {"name": "Midtown to Stamford", "from": [-73.977, 40.753], "to": [-73.539, 41.053], "minutes": 56.5},
+      {"name": "Midtown to Jamaica", "from": [-73.977, 40.753], "to": [-73.808, 40.702], "minutes": 22.6},
+      {"name": "Midtown to JFK", "from": [-73.977, 40.753], "to": [-73.782, 40.644], "minutes": 28.6},
+      {"name": "Midtown to Downtown Brooklyn", "from": [-73.977, 40.753], "to": [-73.988, 40.6925], "minutes": 19.4},
+      {"name": "Midtown to Coney Island", "from": [-73.977, 40.753], "to": [-73.981, 40.575], "minutes": 34.2},
+      {"name": "Midtown to Newark", "from": [-73.977, 40.753], "to": [-74.172, 40.735], "minutes": 26.4},
+      {"name": "Midtown to Hoboken", "from": [-73.977, 40.753], "to": [-74.027, 40.735], "minutes": 17.3},
+      {"name": "Midtown to Fort Lee", "from": [-73.977, 40.753], "to": [-73.97, 40.851], "minutes": 19.9},
+      {"name": "Midtown to Yonkers", "from": [-73.977, 40.753], "to": [-73.899, 40.931], "minutes": 27.4},
+      {"name": "Midtown to Hicksville", "from": [-73.977, 40.753], "to": [-73.525, 40.768], "minutes": 43.9},
+      {"name": "Midtown to St. George, Staten Island", "from": [-73.977, 40.753], "to": [-74.077, 40.643], "minutes": 40.5},
+      {"name": "Midtown to Morristown", "from": [-73.977, 40.753], "to": [-74.481, 40.797], "minutes": 49.5},
+      {"name": "Midtown to Bridgeport", "from": [-73.977, 40.753], "to": [-73.196, 41.187], "minutes": 85.8},
+      {"name": "Midtown to Ronkonkoma", "from": [-73.977, 40.753], "to": [-73.112, 40.815], "minutes": 72.6},
+      {"name": "Wall St to Jersey City", "from": [-74.009, 40.706], "to": [-74.043, 40.721], "minutes": 14.0},
+      {"name": "Downtown Brooklyn to Flushing", "from": [-73.988, 40.6925], "to": [-73.83, 40.759], "minutes": 22.3},
+      {"name": "Newark to Paterson", "from": [-74.172, 40.735], "to": [-74.172, 40.917], "minutes": 22.6},
+      {"name": "White Plains to Greenwich", "from": [-73.763, 41.034], "to": [-73.628, 41.026], "minutes": 15.7},
+      {"name": "Jamaica to Fordham", "from": [-73.808, 40.702], "to": [-73.897, 40.861], "minutes": 25.8},
+      {"name": "Bay Ridge to New Dorp (Verrazzano)", "from": [-74.03, 40.626], "to": [-74.116, 40.573], "minutes": 18.4},
+      {"name": "Nyack to Tarrytown (Cuomo Bridge)", "from": [-73.918, 41.091], "to": [-73.858, 41.076], "minutes": 13.4},
+      {"name": "Chappaqua to Stamford", "from": [-73.766, 41.159], "to": [-73.539, 41.053], "minutes": 35.8},
+      {"name": "Harlem to LaGuardia", "from": [-73.946, 40.811], "to": [-73.874, 40.776], "minutes": 15.3},
+      {"name": "Upper West Side to Montclair", "from": [-73.976, 40.787], "to": [-74.209, 40.826], "minutes": 29.9}
+    ]
+  }
+}

@@ -5,9 +5,15 @@ import { Router } from "../src/router.js";
 import { nearestLandCell } from "../src/graph.js";
 import { dijkstra } from "../src/dijkstra.js";
 import { contourSegments } from "../src/contour.js";
+import { legHTML, prettyCorridor } from "../src/ui.js";
+import { checkAccuracy } from "../scripts/check-accuracy.mjs";
+
+function text(path) {
+  return readFileSync(new URL("../" + path, import.meta.url), "utf8");
+}
 
 function read(path) {
-  return JSON.parse(readFileSync(new URL("../" + path, import.meta.url), "utf8"));
+  return JSON.parse(text(path));
 }
 
 // A point on the same side of the water as the station.
@@ -35,7 +41,7 @@ for (const { id, name, dir } of read("data/regions.json").regions) {
     crossings: layer("crossings"),
     rushFactors: layer("rush"),
   });
-  const { anchors } = layer("places");
+  const { anchors, places } = layer("places");
   const [destination, , , acrossWater] = anchors;
 
   test(name + " has a routable grid and landmarks", () => {
@@ -72,6 +78,31 @@ for (const { id, name, dir } of read("data/regions.json").regions) {
       }
     });
   }
+
+  test(name + " has a readable name for every corridor", () => {
+    const unnamed = layer("drivenet").corridors.filter((corridor) => prettyCorridor(corridor) === corridor);
+    assert.deepEqual(unnamed, []);
+  });
+
+  test(name + " driving trip rows add up to the trip time", () => {
+    for (const anchor of [anchors[0], anchors[3], anchors.at(-1)]) {
+      for (const rush of [false, true]) {
+        const result = router.run(anchor, "drive", rush);
+        for (const p of places) {
+          const trip = router.breakdown(result, nearestLandCell(grid, p.lon, p.lat, 8));
+          if (!trip) continue; // out of range
+          for (const legs of [trip.legs, trip.legs.toReversed()]) {
+            const html = legHTML({ ...trip, legs });
+            const rows = [...html.matchAll(/<span>(.*?)<\/span><b>(\d+)′<\/b>/g)].map((m) => [m[1], +m[2]]);
+            const label = `${p.name} to ${anchor.name}: ${JSON.stringify(rows)} for ${trip.total}`;
+            const sum = rows.reduce((total, [, minutes]) => total + minutes, 0);
+            assert.ok(Math.abs(sum - Math.round(trip.total)) <= 1, label);
+            assert.ok(rows.every(([text], i) => text !== rows[i + 1]?.[0]), label);
+          }
+        }
+      }
+    }
+  });
 
   // Each station with its walking links as [minutes, cell], nearest cell first.
   function stationLinks() {
@@ -134,6 +165,17 @@ for (const { id, name, dir } of read("data/regions.json").regions) {
     });
   }
 }
+
+test("README and About state the measured accuracy", () => {
+  const results = checkAccuracy();
+  assert.deepEqual(results.map((r) => `${r.region} ${r.mode}`), ["Bay Area drive", "Bay Area bike", "New York drive"]);
+  for (const { trips, medianError } of results) {
+    assert.ok(trips.every((trip) => Number.isFinite(trip.error)));
+    const median = medianError.toFixed(1);
+    assert.match(text("README.md"), new RegExp(`\\| ${trips.length} \\| ${median}% \\|`));
+    assert.match(text("index.html"), new RegExp(`${trips.length} trips[^<]* ${median} percent`));
+  }
+});
 
 test("diagonal contours use the center value to decide which corners to isolate", () => {
   const topLeftAndBottomRight = [0.5, 0.75, 0.75, 0.5, 1.5, 1.25, 1.25, 1.5];

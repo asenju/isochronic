@@ -1,4 +1,6 @@
-// Tunable model constants, calibrated against real-world reference times.
+// Tunable model constants. scripts/check-accuracy.mjs compares midday driving and
+// Bay Area cycling with times from road-routing engines. Rush hour, transit, walking
+// and New York cycling have not been checked against an outside source.
 
 export const CFG = {
   // Effective straight-line speeds in km/h. Street-network detour is folded
