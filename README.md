@@ -57,3 +57,7 @@ Use the estimates to compare neighborhoods. The model treats both directions ali
 ## Tests
 
 With Node.js 20 or newer, run `node --test tests/*.test.js` to check landmarks, routes, travel modes and contours in both regions.
+
+## License
+
+The code uses the [MIT License](LICENSE). The map and transit data in `data/` keep their sources’ own terms, listed under [Data and credits](#data-and-credits).
