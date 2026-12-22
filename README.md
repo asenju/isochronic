@@ -4,6 +4,8 @@
 
 How far can you get from Grand Central in 45 minutes? Pick a landmark in Greater New York or the San Francisco Bay Area and see how far you can travel by car, transit, bike or on foot. Drag the time slider to see which neighborhoods come within reach.
 
+**[Open the live map](https://asenju.github.io/isochronic/)**
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/preview.png">
   <img src="docs/demo.gif" alt="Dragging the slider from 25 to 60 minutes expands the area reachable by transit from Grand Central.">
@@ -40,7 +42,7 @@ The app calculates routes in your browser. The part of the link after `#` record
 
 The browser builds a graph on a grid of roughly 400-meter cells. It connects the grid to highways, train stations, ferry terminals and selected bridge crossings. One run of [Dijkstra’s algorithm](src/dijkstra.js) computes travel times across the region. [Marching squares](src/contour.js) converts those times into contour lines on the canvas.
 
-Use the estimates to compare neighborhoods. The model treats both directions alike and approximates local streets and hills. It estimates waits from published schedules and uses typical traffic by corridor. It omits buses, light rail and NJ Transit rail. The data is a 2026 snapshot, so check current schedules and routes before you travel.
+Use the estimates to compare neighborhoods. The model treats both directions alike and approximates local streets and hills. It estimates waits from published schedules and uses typical traffic by corridor. It omits Muni, all other buses and light rail, and NJ Transit rail. The data is a 2026 snapshot, so check current schedules and routes before you travel.
 
 ## Data and credits
 

@@ -9,6 +9,7 @@
       "dir": "data/bayarea",
       "modeNotes": {
         "transit": "BART, Caltrain, SMART and ferries, with walking connections.",
+        "transitGap": "Muni, light rail and buses are missing, so parts of San Francisco look harder to reach than they are.",
         "driveRush": "Weekday evening traffic slows each corridor by a different amount.",
         "driveOff": "Midday driving assumes light traffic.",
         "bike": "The model allows bikes on selected bridge paths.",

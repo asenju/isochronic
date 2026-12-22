@@ -145,6 +145,7 @@ export class UI {
             )
             .join("")}
         </div>
+        <p class="mode-gap" id="modeGap" hidden></p>
         <div class="rush" id="rush" role="group" aria-label="Time of day">
           <button type="button" data-rush="0" class="${!s.rush ? "on" : ""}" aria-pressed="${!s.rush}">Midday</button>
           <button type="button" data-rush="1" class="${s.rush ? "on" : ""}" aria-pressed="${s.rush}">Rush hour</button>
@@ -195,6 +196,7 @@ export class UI {
       placeList: this.root.querySelector("#placeList"),
       filter: this.root.querySelector("#filter"),
       modeNote: this.root.querySelector("#modeNote"),
+      modeGap: this.root.querySelector("#modeGap"),
     };
 
     this.els.anchorSel.addEventListener("change", (e) => {
@@ -286,6 +288,8 @@ export class UI {
       walk: mn.walk,
     };
     this.els.modeNote.textContent = notes[this.state.mode] || "";
+    this.els.modeGap.textContent = mn.transitGap || "";
+    this.els.modeGap.hidden = s.mode !== "transit" || !mn.transitGap;
   }
 
   setStats(html) {

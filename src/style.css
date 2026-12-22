@@ -315,6 +315,12 @@ body.panel-left-collapsed #panel > :not(.panel-collapse-toggle) {
   color: oklch(0.16 0.02 75);
   background: var(--accent);
 }
+.mode-gap {
+  margin: 8px 0 0;
+  color: var(--ink-mid);
+  font-size: 11px;
+  line-height: 1.45;
+}
 
 .rush {
   display: grid;
