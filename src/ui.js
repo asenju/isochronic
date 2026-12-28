@@ -406,7 +406,16 @@ const legRow = (text, minutes) => `<div class="leg"><span>${text}</span><b>${min
 
 export function legHTML(bd) {
   if (!bd) return "";
-  if (bd.mode === "drive") return driveRows(bd).map((row) => legRow(row.text, row.minutes)).join("");
+  if (bd.mode === "drive" || bd.mode === "bike") {
+    const driving = bd.mode === "drive";
+    const rows = driving
+      ? driveRows(bd.legs)
+      : bd.legs.map((leg) => ({ text: leg.name, minutes: leg.min }));
+    // The router includes parking or locking time in the total, outside the legs.
+    const minutes = bd.total - bd.legs.reduce((sum, leg) => sum + leg.min, 0);
+    rows.push({ text: driving ? "park and walk" : "lock and unlock", minutes });
+    return roundedRows(rows).map((row) => legRow(row.text, row.minutes)).join("");
+  }
   const rows = bd.legs
     .filter((l) => l.min > 0.4 || l.kind === "ride")
     .map((l) => {
@@ -420,7 +429,6 @@ export function legHTML(bd) {
           break;
         }
         case "walk": txt = "walk"; break;
-        case "bike": txt = "ride"; break;
         case "board": case "alight": return "";
         case "crossing": txt = l.name; break;
         default: txt = l.name || l.kind;
@@ -434,7 +442,7 @@ export function legHTML(bd) {
 // Driving rows that add up to the trip time. Ramp and connector minutes count
 // toward the road they lead to, as do stretches of under a minute. Neighbouring
 // rows for the same road merge.
-function driveRows({ legs, total }) {
+function driveRows(legs) {
   const ramps = "freeway ramps";
   const fold = (rows, isMinor) => {
     const out = [];
@@ -455,10 +463,10 @@ function driveRows({ legs, total }) {
     const text = { street: "city streets", freeway: `freeway · ${prettyCorridor(l.name)}` }[l.kind] || ramps;
     return { text, minutes: l.min };
   });
-  const rows = fold(fold(roads, (row) => row.text === ramps), (row) => row.minutes < 1);
-  // the router adds this time at the destination, outside the legs
-  rows.push({ text: "park and walk", minutes: total - legs.reduce((sum, l) => sum + l.min, 0) });
+  return fold(fold(roads, (row) => row.text === ramps), (row) => row.minutes < 1);
+}
 
+function roundedRows(rows) {
   // round the running total, not each row, so the rounded rows still add up
   let elapsed = 0;
   let shown = 0;

@@ -84,6 +84,21 @@ for (const { id, name, dir } of read("data/regions.json").regions) {
     assert.deepEqual(unnamed, []);
   });
 
+  test(name + " bike trip rows include locking time and add up in both directions", () => {
+    const result = router.run(destination, "bike", false);
+    for (const p of [destination, ...places]) {
+      const trip = router.breakdown(result, nearestLandCell(grid, p.lon, p.lat, 8));
+      if (!trip) continue;
+      for (const legs of [trip.legs, trip.legs.toReversed()]) {
+        const html = legHTML({ ...trip, legs });
+        const minutes = [...html.matchAll(/<b>(\d+)′<\/b>/g)].map((m) => Number(m[1]));
+        assert.equal(minutes.reduce((sum, m) => sum + m, 0), Math.round(trip.total), p.name);
+        assert.match(html, /lock and unlock/);
+        for (const leg of legs) if (leg.kind === "crossing") assert.ok(html.includes(leg.name));
+      }
+    }
+  });
+
   test(name + " driving trip rows add up to the trip time", () => {
     for (const anchor of [anchors[0], anchors[3], anchors.at(-1)]) {
       for (const rush of [false, true]) {
